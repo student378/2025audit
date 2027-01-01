@@ -3,10 +3,11 @@
 // v9 (2027-01-01): Stage 1 + 교육부 최신결과 통합 — moe-audit-notices.json 을 network-first 로 전환, 스니펫 프리캐시 추가
 // v10 (2027-01-01): 뉴버전(modern) v2 디자인 고도화 — index.html 갱신, 캐시 버전 올려 모바일 PWA 즉시 반영
 // v11 (2027-01-01): 법령 직링크(⚖️ 현행 법령 칩·현행 법령 검색 모드) — index.html 갱신, moe-audit-notices.json network-first 유지
-const CACHE_NAME = 'audit-v11';
+// v12 (2027-01-01): B안 앱 안 현행 법령 조문 팝업(laws.json 정적 캐시) — index.html 갱신, laws.json network-first 추가
+const CACHE_NAME = 'audit-v12';
 
 // 오프라인 폴백 및 아이콘 등 자주 안 바뀌는 자산만 캐시 우선으로 미리 저장
-// ※ moe-audit-notices.json 은 여기(CORE)에 넣지 않는다 — 아래 network-first 분기에서만 다룬다.
+// ※ moe-audit-notices.json · laws.json 은 여기(CORE)에 넣지 않는다 — 아래 network-first 분기에서만 다룬다.
 const CORE = [
   './index.html',
   './manifest.json',
@@ -57,6 +58,17 @@ function isMoeNoticesRequest(request) {
   }
 }
 
+// 현행 법령 조문 정적 캐시(laws.json) — 주 1회 동기화로 바뀌는 데이터이므로
+// 절대 캐시-우선으로 두지 않는다. 항상 네트워크를 먼저 확인하고, 실패(오프라인) 때만 캐시본을 돌려준다.
+function isLawsRequest(request) {
+  try {
+    const path = new URL(request.url).pathname;
+    return path === '/laws.json' || path.endsWith('/laws.json');
+  } catch (err) {
+    return false;
+  }
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -78,6 +90,22 @@ self.addEventListener('fetch', e => {
 
   // ── 교육부 최신 감사결과 JSON: 무조건 network-first (no-store) → 실패 시 캐시본 폴백
   if (isMoeNoticesRequest(req)) {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then(res => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(c => c || Response.error()))
+    );
+    return;
+  }
+
+  // ── 현행 법령 조문 캐시(laws.json): network-first (no-store) → 실패 시 캐시본 폴백
+  if (isLawsRequest(req)) {
     e.respondWith(
       fetch(req, { cache: 'no-store' })
         .then(res => {

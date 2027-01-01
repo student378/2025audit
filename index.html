@@ -2090,6 +2090,52 @@ html[data-theme="modern"] body.mobile-view .copyright-footer{padding:12px 14px c
 .law-mini .law-chip{font-size:9px;padding:2px 6px;}
 .law-mini .law-tier-link{font-size:9px;}
 .law-mini .law-links-head{font-size:9px;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   📘 앱 안 현행 법령 조문 팝업 (B안, 2027-01-01) — 3테마 공통 토큰만 사용
+   ═══════════════════════════════════════════════════════════════════ */
+.law-modal-overlay{display:none;position:fixed;inset:0;z-index:10000;background:var(--pdf-overlay,rgba(0,0,0,.72));align-items:center;justify-content:center;padding:18px;}
+.law-modal-overlay.open{display:flex;}
+.law-modal{background:var(--card);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:720px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45);}
+.law-modal-inner{display:flex;flex-direction:column;min-height:0;max-height:86vh;}
+.law-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 16px 8px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.law-modal-title{font-size:14px;font-weight:800;color:var(--text);line-height:1.45;word-break:keep-all;}
+.law-modal-arttitle{font-weight:600;color:var(--text2);}
+.law-modal-close{flex:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1;}
+.law-modal-close:hover{color:var(--text);border-color:var(--accent);}
+.law-modal-close:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}
+.law-badges{display:flex;flex-wrap:wrap;gap:5px;padding:8px 16px 0;}
+.law-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;line-height:1.35;padding:3px 8px;border-radius:999px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.law-badge-current{background:var(--moe-new-bg);border-color:var(--moe-new-bd);color:var(--moe-new-fg);}
+.law-badge-upcoming{background:var(--tag-warn-bg);border-color:var(--moe-private-bd);color:var(--tag-warn-fg);}
+.law-modal-body{padding:10px 16px 6px;overflow-y:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;}
+.law-article-text{white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.8;color:var(--text);}
+.law-cmp{background:var(--note-box-bg);border:1px solid var(--note-box-bd);border-radius:8px;padding:9px 11px;margin:8px 0 4px;font-size:11px;line-height:1.6;color:var(--text);}
+.law-cmp-title{font-weight:800;color:var(--note-box-fg);margin-bottom:4px;}
+.law-cmp-row{color:var(--text);word-break:break-word;}
+.law-cmp-row b{font-weight:700;}
+.law-cmp-note{margin-top:4px;color:var(--note-box-fg);font-size:10.5px;line-height:1.55;}
+.law-nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0;}
+.law-nav-btn{flex:1 1 140px;font-family:inherit;font-size:11px;font-weight:700;padding:7px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--bg2);color:var(--txt-link);cursor:pointer;line-height:1.35;}
+.law-nav-btn:hover{border-color:var(--accent);}
+.law-nav-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+.law-modal-actions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0;}
+.law-modal-actions .law-btn{font-size:10.5px;padding:6px 11px;}
+.law-modal-actions .law-btn-primary{background:var(--ts-active-bg);color:var(--ts-active-fg);border-color:var(--ts-active-bg);}
+.law-modal-src{padding:8px 16px 14px;font-size:9.5px;color:var(--text2);line-height:1.5;word-break:break-word;}
+.law-modal-msg{font-size:12px;line-height:1.7;color:var(--text);padding:4px 0 2px;}
+@media (max-width:600px){
+  .law-modal-overlay{padding:20px;}
+  .law-modal{max-height:82vh;}
+  .law-modal-inner{max-height:82vh;}
+  .law-modal-head{padding:12px 14px 8px;}
+  .law-modal-title{font-size:13px;}
+  .law-badges{padding:8px 14px 0;}
+  .law-modal-body{padding:8px 14px 4px;}
+  .law-nav{padding:8px 14px 0;}
+  .law-modal-actions{padding:10px 14px 0;}
+  .law-modal-src{padding:8px 14px 12px;}
+}
 </style>
 </head>
 <body>
@@ -2111,6 +2157,13 @@ html[data-theme="modern"] body.mobile-view .copyright-footer{padding:12px 14px c
       </div>
       <iframe id="pdf-modal-iframe" src="" onload="onPdfLoad()" style="display:none;" allowfullscreen></iframe>
     </div>
+  </div>
+</div>
+
+<!-- ── 📘 현행 법령 조문 팝업 (B안) -->
+<div id="law-modal-overlay" class="law-modal-overlay" onclick="lawModalOverlayClick(event)">
+  <div id="law-modal" class="law-modal" role="dialog" aria-modal="true" aria-labelledby="law-modal-title" tabindex="-1">
+    <div id="law-modal-inner" class="law-modal-inner"></div>
   </div>
 </div>
 
@@ -2945,7 +2998,9 @@ function lawCiteChipsHtml(d){
     if(!it || (!it.canon && !it.article)) continue;
     if(it.canon && it.url){
       anyLink = true;
-      chips.push('<a class="law-chip" href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" title="국가법령정보센터 현행 법령 원문 보기">' + escHtml(it.label) + ' <span class="law-chip-arr" aria-hidden="true">↗</span></a>');
+      var _bCite = (d && d._law && d._law.clean) ? d._law.clean : '';
+      var _bArt = (it.article && lawArticleKey(it.article)) ? (' data-law-art="' + escHtml(it.article) + '" data-cite="' + escHtml(_bCite) + '" onclick="return lawChipClick(event,this)"') : '';
+      chips.push('<a class="law-chip" href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" data-law-canon="' + escHtml(it.canon) + '"' + _bArt + ' title="국가법령정보센터 현행 법령 원문 보기">' + escHtml(it.label) + ' <span class="law-chip-arr" aria-hidden="true">↗</span></a>');
       if(!seenT[it.canon]){
         seenT[it.canon] = 1;
         tiers.push('<a class="law-tier-link" href="' + escHtml(lawTierUrl(it.canon)) + '" target="_blank" rel="noopener noreferrer" title="' + escHtml(it.canon) + ' 3단비교(법률·시행령·시행규칙)">3단비교 · ' + escHtml(it.canon) + ' ↗</a>');
@@ -3052,6 +3107,258 @@ function toggleLawSearchMode(target){
     if(tgt === 'popup'){ if(typeof popAppendBot === 'function') popAppendBot(off); }
     else { if(typeof chatAppendBot === 'function') chatAppendBot(off); }
   }
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  📘 B안 — 앱 안 현행 법령 조문 팝업 (laws.json 정적 캐시) — 2027-01-01
+//   · lawsEnsureLoaded(): 앱 초기 렌더를 막지 않는 1회 비동기 fetch
+//   · 메모리 캐시만 사용(localStorage에 laws.json 저장 금지 — quota 보호)
+//   · 칩 클릭 → 캐시에 (법령, 조문)이 있으면 팝업, 없으면 A안 폴백
+// ════════════════════════════════════════════════════════════════════
+var LAWS_URL = './laws.json';
+var lawsData = null;        // laws.json 본문(메모리 캐시 전용 — localStorage 미사용)
+var lawsLoadState = 0;      // 0 미시작 · 1 로딩 중 · 2 완료 · 3 실패(A안 폴백)
+var lawsLoadPromise = null;
+var lawsLoadCbs = [];
+var _lawsIndex = null;
+var lawPopupOpen = false;
+var lawPopupCur = null;     // {canon, article, cite}
+var _lawPopupLastFocus = null;
+
+function lawsNormLoose(s){
+  return lawDotNorm(s).replace(/[\s·]/g, '');
+}
+function lawsHashShort(h){
+  var s = String(h == null ? '' : h).replace(/^sha256:/i, '');
+  return s ? s.slice(0, 8) : '';
+}
+function lawsSyncedLabel(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso == null ? '' : iso));
+  if(!m) return String(iso == null ? '' : iso);
+  return m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] + ' KST';
+}
+function lawArticleKey(article){
+  var m = /^\s*제\s*(\d+)\s*조(?:\s*의\s*(\d+))?(?=\s|$)/.exec(String(article == null ? '' : article));
+  if(!m) return null;
+  return m[2] ? (m[1] + '-' + m[2]) : m[1];
+}
+function lawKeyCmp(a, b){
+  var pa = String(a).split('-'), pb = String(b).split('-');
+  var na = parseInt(pa[0], 10) || 0, nb = parseInt(pb[0], 10) || 0;
+  if(na !== nb) return na - nb;
+  var sa = pa[1] ? (parseInt(pa[1], 10) || 0) : 0, sb = pb[1] ? (parseInt(pb[1], 10) || 0) : 0;
+  return sa - sb;
+}
+function lawArticleNoFromKey(key){
+  var p = String(key == null ? '' : key).split('-');
+  if(!p[0]) return '';
+  return '제' + p[0] + '조' + (p[1] ? '의' + p[1] : '');
+}
+function lawsBuildIndex(data){
+  var exact = {}, loose = {}, list = (data && data.laws) || [], i;
+  for(i = 0; i < list.length; i++){
+    var L = list[i];
+    if(!L || !L.name) continue;
+    exact[L.name] = L;
+    var lk = lawsNormLoose(L.name);
+    if(!loose[lk]) loose[lk] = L;
+  }
+  return {exact: exact, loose: loose};
+}
+function lawsFindLaw(canon){
+  if(!lawsData || !canon) return null;
+  if(!_lawsIndex) _lawsIndex = lawsBuildIndex(lawsData);
+  if(Object.prototype.hasOwnProperty.call(_lawsIndex.exact, canon)) return _lawsIndex.exact[canon];
+  var lk = lawsNormLoose(canon);
+  if(Object.prototype.hasOwnProperty.call(_lawsIndex.loose, lk)) return _lawsIndex.loose[lk];
+  return null;
+}
+function lawsFindArticle(canon, article){
+  var law = lawsFindLaw(canon);
+  if(!law || !law.articles) return null;
+  var keys = Object.keys(law.articles);
+  keys.sort(lawKeyCmp);
+  var key = lawArticleKey(article), art = null, i;
+  if(key && Object.prototype.hasOwnProperty.call(law.articles, key)) art = law.articles[key];
+  if(!art && article){
+    var wantNo = String(article).replace(/\s+/g, '');
+    for(i = 0; i < keys.length; i++){
+      if(String(law.articles[keys[i]].no || '').replace(/\s+/g, '') === wantNo){ key = keys[i]; art = law.articles[keys[i]]; break; }
+    }
+  }
+  return {law: law, key: key, art: art, keys: keys, keyIdx: art ? keys.indexOf(key) : -1};
+}
+function lawsFlushCallbacks(data){
+  var cbs = lawsLoadCbs.slice();
+  lawsLoadCbs = [];
+  for(var i = 0; i < cbs.length; i++){ try{ cbs[i](data); }catch(e){} }
+}
+function lawsEnsureLoaded(cb){
+  if(typeof cb === 'function') lawsLoadCbs.push(cb);
+  if(lawsLoadState === 2){ lawsFlushCallbacks(lawsData); return Promise.resolve(lawsData); }
+  if(lawsLoadState === 3){ lawsFlushCallbacks(null); return Promise.resolve(null); }
+  if(lawsLoadState === 1) return lawsLoadPromise;
+  lawsLoadState = 1;
+  if(typeof fetch !== 'function'){
+    lawsData = null; lawsLoadState = 3;
+    lawsLoadPromise = Promise.resolve(null);
+    lawsFlushCallbacks(null);
+    return lawsLoadPromise;
+  }
+  lawsLoadPromise = fetch(LAWS_URL).then(function(res){
+    if(!res || !res.ok) throw new Error('laws.json HTTP ' + (res ? res.status : '?'));
+    return res.json();
+  }).then(function(data){
+    if(!data || !data.laws || !data.laws.length || !data.laws[0].articles) throw new Error('laws.json 형식 오류');
+    lawsData = data;
+    _lawsIndex = null;
+    lawsLoadState = 2;
+    lawsFlushCallbacks(lawsData);
+    return data;
+  }).catch(function(){
+    lawsData = null;
+    lawsLoadState = 3; // 실패 시 조용히 A안 직링크만 사용(앱 회귀 없음)
+    lawsFlushCallbacks(null);
+    return null;
+  });
+  return lawsLoadPromise;
+}
+function initLawsCache(){
+  if(lawsLoadState === 0) lawsEnsureLoaded();
+}
+function lawBadgesHtml(law){
+  var h = '<span class="law-badge">' + escHtml(law.dept || '소관부처 미상') + '</span>';
+  h += '<span class="law-badge">시행 ' + escHtml(law.effectiveDate || '') + '</span>';
+  if(law.upcoming){
+    h += '<span class="law-badge law-badge-upcoming">🟡 시행예정 (' + escHtml(law.effectiveDate || '') + ')</span>';
+  } else {
+    h += '<span class="law-badge law-badge-current">● 현행</span>';
+  }
+  return '<div class="law-badges">' + h + '</div>';
+}
+function lawPopupActionsHtml(canon, artNo){
+  var h = '<div class="law-modal-actions">';
+  h += '<a class="law-btn law-btn-primary" href="' + escHtml(lawArticleUrl(canon, artNo || null)) + '" target="_blank" rel="noopener noreferrer">law.go.kr 현행 원문 ↗</a>';
+  h += '<a class="law-btn" href="' + escHtml(lawTierUrl(canon)) + '" target="_blank" rel="noopener noreferrer">3단비교 ↗</a>';
+  h += '<a class="law-btn" href="' + escHtml(lawCompareUrl(canon)) + '" target="_blank" rel="noopener noreferrer">신구법비교 ↗</a>';
+  h += '<a class="law-btn" href="' + escHtml(lawSearchUrl(canon + (artNo ? ' ' + artNo : ''))) + '" target="_blank" rel="noopener noreferrer">통합검색 ↗</a>';
+  h += '</div>';
+  return h;
+}
+function lawPopupHtmlFor(canon, article, cite){
+  var info = lawsFindArticle(canon, article);
+  var law = (info && info.law) ? info.law : null;
+  var art = (info && info.art) ? info.art : null;
+  var artNo = art ? (art.no || lawArticleNoFromKey(info.key)) : (lawArticleKey(article) ? lawArticleNoFromKey(lawArticleKey(article)) : String(article == null ? '' : article));
+  var canonName = law ? law.name : canon;
+  var citeTxt = (cite == null ? '' : String(cite));
+  var html = '';
+  html += '<div class="law-modal-head">';
+  html += '<div id="law-modal-title" class="law-modal-title">📘 ' + escHtml(canonName) + (artNo ? ' ' + escHtml(artNo) : '') + (art && art.title ? ' <span class="law-modal-arttitle">(' + escHtml(art.title) + ')</span>' : '') + '</div>';
+  html += '<button type="button" id="law-modal-close" class="law-modal-close" aria-label="닫기" onclick="closeLawArticlePopup()">✕</button>';
+  html += '</div>';
+  if(law) html += lawBadgesHtml(law);
+  html += '<div class="law-modal-body" id="law-modal-body">';
+  if(art){
+    html += '<div class="law-cmp">';
+    html += '<div class="law-cmp-title">⚠️ 감사 당시 인용 원문 vs 현행 조문</div>';
+    html += '<div class="law-cmp-row"><b>감사 당시 (law 필드):</b> "' + escHtml(citeTxt || '(원문 없음)') + '"</div>';
+    html += '<div class="law-cmp-row"><b>현행 조문 시행일:</b> ' + escHtml(art.effectiveDate || law.effectiveDate || '') + (law.revisionType ? ' (' + escHtml(law.revisionType) + ')' : '') + '</div>';
+    html += '<div class="law-cmp-note">감사 당시 인용 원문과 개정 여부가 다를 수 있습니다. 이 내용은 참고용이며 법적 효력은 관보에 있습니다.</div>';
+    html += '</div>';
+    html += '<div class="law-article-text">' + escHtml(art.text || '') + '</div>';
+  } else {
+    html += '<div class="law-cmp">';
+    html += '<div class="law-cmp-title">⚠️ 캐시에 없는 조문</div>';
+    html += '<div class="law-modal-msg">' + (law ? '이 조문은 앱에 내장된 현행 법령 캐시(laws.json)에 없습니다.' : '이 법령은 앱에 내장된 현행 법령 캐시(laws.json)에 없습니다.') + ' 아래 버튼으로 국가법령정보센터에서 확인하세요.</div>';
+    if(citeTxt) html += '<div class="law-cmp-row"><b>감사 당시 (law 필드):</b> "' + escHtml(citeTxt) + '"</div>';
+    html += '<div class="law-cmp-note">감사 당시 인용 원문과 개정 여부가 다를 수 있습니다. 이 내용은 참고용이며 법적 효력은 관보에 있습니다.</div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  if(art && info && info.keys && info.keys.length > 1 && info.keyIdx >= 0){
+    var prevK = info.keyIdx > 0 ? info.keys[info.keyIdx - 1] : null;
+    var nextK = info.keyIdx < info.keys.length - 1 ? info.keys[info.keyIdx + 1] : null;
+    if(prevK || nextK){
+      html += '<div class="law-nav">';
+      if(prevK) html += '<button type="button" class="law-nav-btn" onclick="lawPopupNav(-1)">◀ 이전 조문 · ' + escHtml(lawArticleNoFromKey(prevK)) + '</button>';
+      if(nextK) html += '<button type="button" class="law-nav-btn" onclick="lawPopupNav(1)">다음 조문 · ' + escHtml(lawArticleNoFromKey(nextK)) + ' ▶</button>';
+      html += '</div>';
+    }
+  }
+  html += lawPopupActionsHtml(canonName, artNo);
+  var syncTxt = lawsSyncedLabel(lawsData && lawsData.syncedAt);
+  var hashTxt = lawsHashShort(lawsData && lawsData.contentHash);
+  html += '<div class="law-modal-src">출처: 국가법령정보센터(law.go.kr) · 동기화 ' + escHtml(syncTxt) + (hashTxt ? ' · hash ' + escHtml(hashTxt) : '') + '</div>';
+  return html;
+}
+function lawOpenPopup(canon, article, cite){
+  var html = lawPopupHtmlFor(canon, article, cite);
+  var inner = document.getElementById('law-modal-inner');
+  var ov = document.getElementById('law-modal-overlay');
+  if(!inner || !ov) return false;
+  inner.innerHTML = html;
+  if(ov.classList) ov.classList.add('open');
+  lawPopupOpen = true;
+  lawPopupCur = {canon: canon, article: article, cite: (cite == null ? '' : String(cite))};
+  _lawPopupLastFocus = (typeof document.activeElement !== 'undefined') ? document.activeElement : null;
+  try{ if(document.body && document.body.style) document.body.style.overflow = 'hidden'; }catch(e){}
+  var cb = document.getElementById('law-modal-close');
+  if(cb && cb.focus){ try{ cb.focus(); }catch(e){} }
+  return true;
+}
+function closeLawArticlePopup(){
+  var ov = document.getElementById('law-modal-overlay');
+  if(ov && ov.classList) ov.classList.remove('open');
+  lawPopupOpen = false;
+  lawPopupCur = null;
+  try{ if(document.body && document.body.style) document.body.style.overflow = ''; }catch(e){}
+  if(_lawPopupLastFocus && _lawPopupLastFocus.focus){ try{ _lawPopupLastFocus.focus(); }catch(e){} }
+  _lawPopupLastFocus = null;
+}
+function lawModalOverlayClick(ev){
+  if(ev && ev.target && ev.target.id === 'law-modal-overlay') closeLawArticlePopup();
+}
+function lawPopupNav(delta){
+  if(!lawPopupCur) return;
+  var info = lawsFindArticle(lawPopupCur.canon, lawPopupCur.article);
+  if(!info || !info.art || !info.keys || info.keyIdx < 0) return;
+  var idx = info.keyIdx + delta;
+  if(idx < 0 || idx >= info.keys.length) return;
+  lawOpenPopup(lawPopupCur.canon, lawArticleNoFromKey(info.keys[idx]), lawPopupCur.cite);
+}
+function lawModalKeydown(ev){
+  if(!lawPopupOpen) return;
+  var k = (ev && (ev.key || ev.keyCode)) || '';
+  if(k === 'Escape' || k === 'Esc' || k === 27 || (ev && ev.keyCode === 27)){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    closeLawArticlePopup();
+    return;
+  }
+  if(k === 'Tab' || k === 9 || (ev && ev.keyCode === 9)){
+    var box = document.getElementById('law-modal');
+    if(!box || !box.querySelectorAll) return;
+    var f = box.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    if(!f || !f.length) return;
+    var first = f[0], last = f[f.length - 1], act = (typeof document.activeElement !== 'undefined') ? document.activeElement : null;
+    if(ev && ev.shiftKey && act === first){ if(ev.preventDefault) ev.preventDefault(); if(last.focus) last.focus(); }
+    else if(ev && !ev.shiftKey && act === last){ if(ev.preventDefault) ev.preventDefault(); if(first.focus) first.focus(); }
+  }
+}
+function lawChipClick(ev, el){
+  if(ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button === 1)) return true;
+  var canon = (el && el.getAttribute) ? (el.getAttribute('data-law-canon') || '') : '';
+  var article = (el && el.getAttribute) ? (el.getAttribute('data-law-art') || '') : '';
+  var cite = (el && el.getAttribute) ? (el.getAttribute('data-cite') || '') : '';
+  if(!canon || !article) return true;
+  if(lawsLoadState === 3) return true; // 캐시 로드 실패 → 기존 A안 직링크 새 탭(브라우저 기본 동작)
+  if(ev && ev.preventDefault) ev.preventDefault();
+  if(lawsLoadState === 2){ lawOpenPopup(canon, article, cite); return false; }
+  lawsEnsureLoaded(function(){ lawOpenPopup(canon, article, cite); });
+  return false;
+}
+if(typeof document !== 'undefined' && document.addEventListener){
+  document.addEventListener('keydown', lawModalKeydown);
 }
 
 D.forEach(function(d){
@@ -5390,6 +5697,7 @@ initInstList();
 initViewMode();
 applyDynamicTexts();
 initMoeIntegration();
+initLawsCache();
 
 
 
