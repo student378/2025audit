@@ -1,7 +1,8 @@
 // Service Worker — 감사 지적사항 현황판
 // ⚠️ 배포할 때마다 아래 버전 문자열을 반드시 올리세요 (v8, v9, ...)
 // v9 (2027-01-01): Stage 1 + 교육부 최신결과 통합 — moe-audit-notices.json 을 network-first 로 전환, 스니펫 프리캐시 추가
-const CACHE_NAME = 'audit-v9';
+// v10 (2027-01-01): 뉴버전(modern) v2 디자인 고도화 — index.html 갱신, 캐시 버전 올려 모바일 PWA 즉시 반영
+const CACHE_NAME = 'audit-v10';
 
 // 오프라인 폴백 및 아이콘 등 자주 안 바뀌는 자산만 캐시 우선으로 미리 저장
 // ※ moe-audit-notices.json 은 여기(CORE)에 넣지 않는다 — 아래 network-first 분기에서만 다룬다.
