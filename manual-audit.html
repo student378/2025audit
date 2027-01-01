@@ -169,7 +169,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
 
   <div class="card">
     <div class="card-title">왜 만들었나요?</div>
-    <p style="font-size:13px;color:var(--txt2);margin-bottom:12px">교육부 감사 사례는 매년 PDF로만 배포되어 <strong style="color:var(--red)">패턴 분석이 불가능</strong>했습니다. 10년 994건의 지적 사례를 구조화하고 AI 검색으로 즉시 활용할 수 있게 만든 것이 이 시스템입니다.</p>
+    <p style="font-size:13px;color:var(--txt2);margin-bottom:12px">교육부 감사 사례는 매년 PDF로만 배포되어 <strong style="color:var(--red)">패턴 분석이 불가능</strong>했습니다. 10년 1,095건의 지적 사례를 구조화하고 AI 검색으로 즉시 활용할 수 있게 만든 것이 이 시스템입니다.</p>
     <div class="cols2">
       <div class="tip blue"><div class="tip-icon">📊</div><div><b>기존 방식</b><br>PDF 수작업 검색 → 건당 15분 소요, 패턴 분석 불가</div></div>
       <div class="tip green"><div class="tip-icon">🤖</div><div><b>현재 방식</b><br>AI 자연어 검색 → 즉시(5초), 유사 사례 자동 매칭</div></div>
@@ -180,7 +180,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
     <div class="card-title">시스템 구성</div>
     <table class="tbl">
       <tr><th>구성 요소</th><th>역할</th><th>기술</th></tr>
-      <tr><td>📊 <b>감사 대시보드</b></td><td>994건 시각화 + AI 검색</td><td>Chart.js + Gemini API</td></tr>
+      <tr><td>📊 <b>감사 대시보드</b></td><td>1,095건 시각화 + AI 검색</td><td>Chart.js + Gemini API</td></tr>
       <tr><td>✅ <b>자체점검 시스템</b></td><td>부서별 점검 입력·제출</td><td>GAS + localStorage</td></tr>
       <tr><td>🔍 <b>관리자 현황판</b></td><td>전 부서 제출 현황 모니터링</td><td>GAS API + 실시간 조회</td></tr>
       <tr><td>☁️ <b>배포 인프라</b></td><td>웹 호스팅 (무료)</td><td>GitHub Pages</td></tr>
@@ -234,15 +234,15 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-body">
-          <div class="step-title">8개 카테고리 분류 체계 설계</div>
-          <div class="step-desc">994건의 사례를 <strong>학사·재무·인사·시설·연구비·계약·공시·기타</strong> 8개로 분류합니다. Claude에게 각 사례의 카테고리 자동 분류를 요청하면 대부분 정확히 처리됩니다.</div>
+          <div class="step-title">10개 카테고리 분류 체계 설계</div>
+          <div class="step-desc">1,095건의 사례를 <strong>학사·재무·인사·시설·연구비·계약·공시·기타</strong> 10개로 분류합니다. Claude에게 각 사례의 카테고리 자동 분류를 요청하면 대부분 정확히 처리됩니다.</div>
           <table class="tbl" style="margin-top:10px">
             <tr><th>카테고리</th><th>건수</th><th>주요 지적 유형</th></tr>
-            <tr><td>💰 예산·회계</td><td>342건 (34%)</td><td>법인카드, 예·결산, 부외통장</td></tr>
-            <tr><td>👥 채용·인사</td><td>134건 (13%)</td><td>채용 절차, 연구실적 중복</td></tr>
-            <tr><td>🏗️ 시설·공사</td><td>118건 (12%)</td><td>수의계약, 안전점검 미실시</td></tr>
-            <tr><td>📚 교육·학사</td><td>98건 (10%)</td><td>성적 처리, 보강 미실시</td></tr>
-            <tr><td>기타 4개</td><td>302건 (31%)</td><td>연구비, 계약, 공시 등</td></tr>
+            <tr><td>💰 예산·회계</td><td>387건 (35%)</td><td>법인카드, 예·결산, 부외통장</td></tr>
+            <tr><td>👥 채용·인사</td><td>146건 (13%)</td><td>채용 절차, 연구실적 중복</td></tr>
+            <tr><td>🏗️ 시설·공사</td><td>50건 (5%)</td><td>수의계약, 안전점검 미실시</td></tr>
+            <tr><td>📚 교육·학사</td><td>80건 (7%)</td><td>성적 처리, 보강 미실시</td></tr>
+            <tr><td>기타 6개</td><td>432건 (39%)</td><td>연구비·과제 52, 계약·입찰 49, 복무·겸직 27, 징계·법령 22, 개인정보·공시 13, 기타 269</td></tr>
           </table>
         </div>
       </div>
@@ -260,10 +260,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
         <div class="step-num">4</div>
         <div class="step-body">
           <div class="step-title">Gemini API AI 챗봇 연동</div>
-          <div class="step-desc">Google AI Studio에서 Gemini API 키를 발급받고 GAS 프록시를 통해 연동합니다. 사용자가 자연어로 질문하면 994건 데이터 중 관련 사례를 즉시 매칭합니다.</div>
+          <div class="step-desc">Google AI Studio에서 Gemini API 키를 발급받고 GAS 프록시를 통해 연동합니다. 사용자가 자연어로 질문하면 1,095건 데이터 중 관련 사례를 즉시 매칭합니다.</div>
           <div class="tip green"><div class="tip-icon">🔑</div><div><b>API 키 발급:</b> aistudio.google.com → API Keys → Create API Key (무료 티어로 일일 충분)</div></div>
           <div class="tip orange"><div class="tip-icon">⚠️</div><div><b>보안:</b> API 키는 반드시 GAS(서버사이드)에만 저장. HTML에 직접 넣으면 안 됩니다.</div></div>
-          <div class="tip blue"><div class="tip-icon">ℹ️</div><div><b>현재 운영 상태:</b> Gemini API 연동은 설계·구현은 완료되어 있으나, 현재는 비활성(GEMINI_ENABLED = false) 상태입니다. 검색챗봇은 내장된 994건 데이터를 키워드로 즉시 검색하는 방식으로 동작 중입니다.</div></div>
+          <div class="tip blue"><div class="tip-icon">ℹ️</div><div><b>현재 운영 상태:</b> Gemini API 연동은 설계·구현은 완료되어 있으나, 현재는 비활성(GEMINI_ENABLED = false) 상태입니다. 검색챗봇은 내장된 1,095건 데이터를 키워드로 즉시 검색하는 방식으로 동작 중입니다.</div></div>
         </div>
       </div>
 
@@ -313,9 +313,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
           <div class="fake-tab">💬 AI챗봇</div>
         </div>
         <div class="fake-kpi">
-          <div class="fake-kpi-item"><div class="fake-kpi-num">994</div><div class="fake-kpi-label">총 지적사례</div></div>
+          <div class="fake-kpi-item"><div class="fake-kpi-num">1,095</div><div class="fake-kpi-label">총 지적사례</div></div>
           <div class="fake-kpi-item"><div class="fake-kpi-num">10년</div><div class="fake-kpi-label">데이터 기간</div></div>
-          <div class="fake-kpi-item"><div class="fake-kpi-num">1,889억</div><div class="fake-kpi-label">재정조치</div></div>
+          <div class="fake-kpi-item"><div class="fake-kpi-num">9,755억</div><div class="fake-kpi-label">재정조치</div></div>
         </div>
         <div style="background:rgba(255,255,255,.05);border-radius:6px;height:50px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:10px">📊 연도별 지적건수 Bar Chart</div>
       </div>
@@ -329,7 +329,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
 
   <div class="card">
     <div class="card-title">📋 탭 2 — 지적사례 목록</div>
-    <div class="step-desc" style="margin-bottom:12px">994건 전체를 필터·검색·정렬로 탐색합니다. 가장 자주 사용하는 탭입니다.</div>
+    <div class="step-desc" style="margin-bottom:12px">1,095건 전체를 필터·검색·정렬로 탐색합니다. 가장 자주 사용하는 탭입니다.</div>
     <div class="cols2" style="margin-bottom:12px">
       <div>
         <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px">사용 방법</div>
@@ -382,12 +382,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
 <div class="section" id="s4">
   <div class="sec-hdr">
     <div class="sec-num">④</div>
-    <div><div class="sec-title">검색챗봇 활용법</div><div class="sec-sub">💬 탭 — 994건 데이터 키워드 즉시 검색</div></div>
+    <div><div class="sec-title">검색챗봇 활용법</div><div class="sec-sub">💬 탭 — 1,095건 데이터 키워드 즉시 검색</div></div>
   </div>
 
   <div class="card">
     <div class="card-title">챗봇 구조 — 어떻게 동작하나요?</div>
-    <p style="font-size:13px;color:var(--txt2);margin-bottom:14px">이 챗봇은 <strong>외부 AI API 없이</strong> 내장된 994건 감사 데이터를 키워드 점수 방식으로 즉시 검색합니다. 입력한 단어와 관련도가 높은 지적 사례를 최대 10건 순위별로 보여줍니다.</p>
+    <p style="font-size:13px;color:var(--txt2);margin-bottom:14px">이 챗봇은 <strong>외부 AI API 없이</strong> 내장된 1,095건 감사 데이터를 키워드 점수 방식으로 즉시 검색합니다. 입력한 단어와 관련도가 높은 지적 사례를 최대 10건 순위별로 보여줍니다.</p>
     <div class="cols2">
       <div class="tip green"><div class="tip-icon">✅</div><div><b>장점</b><br>인터넷 연결 없이도 즉시 응답. API 비용 없음. 실제 감사 데이터만 표시.</div></div>
       <div class="tip blue"><div class="tip-icon">ℹ️</div><div><b>검색 방식</b><br>기관명·지적내용·조치사항에서 키워드 매칭. 관련도 점수 순 정렬.</div></div>
@@ -556,7 +556,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--txt)
         <div class="step-num">2</div>
         <div class="step-body">
           <div class="step-title">현재 운영 중인 index.html 업로드</div>
-          <div class="step-desc">GitHub에서 내려받은 현재 감사대시보드 <code style="background:var(--blue-light);color:var(--blue);padding:2px 6px;border-radius:4px;font-size:11px">index.html</code>을 Step 1 영역에 올립니다. 기존 994건(이상) 데이터를 자동 인식합니다.</div>
+          <div class="step-desc">GitHub에서 내려받은 현재 감사대시보드 <code style="background:var(--blue-light);color:var(--blue);padding:2px 6px;border-radius:4px;font-size:11px">index.html</code>을 Step 1 영역에 올립니다. 기존 데이터(1,095건 규모)를 자동 인식합니다.</div>
         </div>
       </div>
 

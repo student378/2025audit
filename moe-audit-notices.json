@@ -1,0 +1,940 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceUrl": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=345&m=041202",
+  "sourceName": "교육부 > 정보·법령 > 사전정보공표 > 관할기관 감사정보",
+  "boardId": "345",
+  "filterVersion": "2027-01-01.1",
+  "baselineDate": "2025-01-01",
+  "fetchedAt": "2027-01-01T11:40:41+09:00",
+  "pagesScanned": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "contentHash": "sha256:166860577599f339232ce6c89efedfa235de5d9d20e5274cccae37c5a06950ec",
+  "policy": {
+    "freshnessOkDays": 7,
+    "freshnessWarnDays": 14,
+    "autoDownloadAttachments": false,
+    "attachmentPolicy": "첨부 파일은 자동으로 내려받지 않는다. moe.go.kr robots.txt 가 첨부 다운로드 경로를 차단하므로 다운로드 주소는 저장하지도 않으며, 파일명·용량·미리보기 주소만 보여 준다. 실제 파일은 detailUrl(교육부 원문)에서 담당자가 직접 받는다.",
+    "robots": "moe.go.kr/robots.txt: /boardCnts/ 목록·상세 허용, 첨부 다운로드 경로는 차단(대소문자 변형 포함)"
+  },
+  "stats": {
+    "parsed": 60,
+    "included": 21,
+    "excluded": 39,
+    "scannedIncluded": 21,
+    "newNotices": 21,
+    "carriedOver": 0,
+    "droppedFromRegistry": 0,
+    "detailsFetched": 21,
+    "detailsDeferred": 0,
+    "rowParseErrors": 0,
+    "invalidDates": 0,
+    "privateUniv": 11,
+    "nationalPublic": 10,
+    "other": 0,
+    "newSinceBaseline": 21,
+    "auditTypeCounts": {
+      "종합감사": 18,
+      "재무감사": 3
+    },
+    "excludedByKind": {
+      "audit_plan": 32,
+      "corrupt_official": 5,
+      "disclosure_misc": 2
+    }
+  },
+  "notices": [
+    {
+      "boardSeq": "107877",
+      "no": 1007,
+      "title": "학교법인 신흥학원 및 신한대학교 종합감사 결과",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2026-11-27",
+      "views": 2497,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=107877&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "신한대학교",
+      "foundationName": "학교법인 신흥학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 신흥학원 및 신한대학교 종합감사 결과 보고서_공개본.pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.4 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=84f5f335f94fbe6220557503a427364d"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "107740",
+      "no": 1005,
+      "title": "공주교육대학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2026-11-20",
+      "views": 1850,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=107740&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "공주교육대학교",
+      "foundationName": null,
+      "institutionKind": "교육대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "공주교육대학교 종합감사 결과 보고서.pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.3 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=d1424e0141951538c950795e64bc5964"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "107736",
+      "no": 1004,
+      "title": "학교법인 한국그리스도의교회학원 및 강서대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2026-11-20",
+      "views": 1606,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=107736&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "강서대학교",
+      "foundationName": "학교법인 한국그리스도의교회학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 한국그리스도의교회학원 및 강서대학교 종합감사 결과 보고서(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.4 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=510aaeda94a6601c99e75c6998762934"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "107735",
+      "no": 1003,
+      "title": "학교법인 삼일학원 및 협성대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2026-11-20",
+      "views": 1718,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=107735&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "협성대학교",
+      "foundationName": "학교법인 삼일학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 삼일학원 및 협성대학교 종합감사 결과 보고서(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.1 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=1636f3e6322f2e9c1bf3259ed19fc4e9"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "107132",
+      "no": 996,
+      "title": "학교법인 화봉학원 및 대동대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2026-09-04",
+      "views": 3464,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=107132&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "대동대학교",
+      "foundationName": "학교법인 화봉학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 화봉학원 및 대동대학교 종합감사 결과 보고서(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "761.2 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=580a0914743f83445fa6da886391125e"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "106747",
+      "no": 992,
+      "title": "대구교육대학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2026-07-21",
+      "views": 3640,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=106747&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "대구교육대학교",
+      "foundationName": null,
+      "institutionKind": "교육대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "대구교육대학교 종합감사 결과 보고서.pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.2 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=ff8a4a672f32d205a1abd41f363ee651"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "106678",
+      "no": 991,
+      "title": "학교법인 현송학원 및 강릉영동대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2026-07-10",
+      "views": 4112,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=106678&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "강릉영동대학교",
+      "foundationName": "학교법인 현송학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 현송학원 및 강릉영동대학교 종합감사 결과 보고서(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.4 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=9835ad3627297a89b6bc505e2a6e4df9"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "106677",
+      "no": 990,
+      "title": "학교법인 신구학원 및 신구대학교 재무감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": "044-203-6295",
+      "date": "2026-07-10",
+      "views": 2455,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=106677&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "재무감사",
+      "auditTypeRaw": "재무감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "신구대학교",
+      "foundationName": "학교법인 신구학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 신구학원 및 신구대학교 재무감사 결과 보고서.pdf",
+          "ext": "pdf",
+          "sizeLabel": "592.5 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=d7cb7585e51e858a90ec9eb335a3a82e"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "106460",
+      "no": 988,
+      "title": "한국경진학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2026-06-16",
+      "views": 1920,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=106460&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "한국경진학교",
+      "foundationName": null,
+      "institutionKind": "기타",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "한국경진학교 종합감사 결과 보고서(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "422.5 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=dc85f4927ccf06ffe7f85a94bcff6417"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "105798",
+      "no": 982,
+      "title": "전남대학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2026-04-03",
+      "views": 5512,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=105798&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "전남대학교",
+      "foundationName": null,
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "전남대학교 종합감사 결과 보고서(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.2 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=34d86eba8874e10cebcf713dc9a58b26"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "104498",
+      "no": 974,
+      "title": "학교법인 수원인제학원 및 수원여자대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2025-11-14",
+      "views": 4361,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=104498&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "수원여자대학교",
+      "foundationName": "학교법인 수원인제학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 수원인제학원 및 수원여자대학교 종합감사 결과 보고서.pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.1 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=f7393b55d5b2d06d3f7d06903fe68052"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "104185",
+      "no": 972,
+      "title": "학교법인 웅지학원 및 웅지세무대학교 종합감사 결과",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2025-10-21",
+      "views": 3297,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=104185&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "웅지세무대학교",
+      "foundationName": "학교법인 웅지학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 웅지학원 및 웅지세무대학교 종합감사 결과 보고서.hwpx.pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.2 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=367d5adac106e469a3006b1b8a9ab09f"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "104079",
+      "no": 969,
+      "title": "학교법인 울산공업학원 및 울산대학교 재무감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2025-09-12",
+      "views": 3100,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=104079&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "재무감사",
+      "auditTypeRaw": "재무감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "울산대학교",
+      "foundationName": "학교법인 울산공업학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 울산공업학원 및 울산대학교 재무감사 결과 보고서(배포판).pdf",
+          "ext": "pdf",
+          "sizeLabel": "997.5 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=ed98b7eaa2fa4c72abbeb33201fbc277"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "104031",
+      "no": 967,
+      "title": "청주교육대학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-09-03",
+      "views": 3835,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=104031&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "청주교육대학교",
+      "foundationName": null,
+      "institutionKind": "교육대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "청주교육대학교 종합감사 결과(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.2 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=81676cd1475667f472ed44427df5d1db"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "103524",
+      "no": 960,
+      "title": "서울농학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-06-04",
+      "views": 1662,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=103524&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "서울농학교",
+      "foundationName": null,
+      "institutionKind": "특수학교",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "서울농학교 종합감사 결과 보고(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "442.3 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=744768f9ca4c4a3addc8a94970e172d1"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "103523",
+      "no": 959,
+      "title": "한국교육시설안전원 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-06-04",
+      "views": 1418,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=103523&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "한국교육시설안전원",
+      "foundationName": null,
+      "institutionKind": "공공기관",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "한국교육시설안전원 종합감사 결과(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "722.2 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=a34bf226357e076226efd17f59174049"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "103519",
+      "no": 958,
+      "title": "교원소청심사위원회 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-06-04",
+      "views": 1399,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=103519&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "교원소청심사위원회",
+      "foundationName": null,
+      "institutionKind": "공공기관",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "교원소청심사위원회 종합감사 결과(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "686.8 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=d7fac784fc393861b7ff0613f4c84a7d"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "103518",
+      "no": 957,
+      "title": "전북대학교 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-06-04",
+      "views": 6262,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=103518&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "전북대학교",
+      "foundationName": null,
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "전북대학교 종합감사 결과(공개본).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.6 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=40e02d5d6d831bd99b103222d9d0f2e5"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "103324",
+      "no": 954,
+      "title": "학교법인 구미교육재단 및 구미대학교 종합감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2025-05-09",
+      "views": 6016,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=103324&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "구미대학교",
+      "foundationName": "학교법인 구미교육재단",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 구미교육재단 및 구미대학교 종합감사 결과 처분서.pdf",
+          "ext": "pdf",
+          "sizeLabel": "784.4 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=89c2cbb36daf16a4c784723c6d796d45"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "102578",
+      "no": 951,
+      "title": "국가평생교육진흥원 종합감사 결과",
+      "department": "감사총괄담당관",
+      "departmentPhone": null,
+      "date": "2025-02-13",
+      "views": 2318,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=102578&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "종합감사",
+      "auditTypeRaw": "종합감사",
+      "institutionType": "national_public",
+      "institutionTypeLabel": "국·공립",
+      "institutionName": "국가평생교육진흥원",
+      "foundationName": null,
+      "institutionKind": "공공기관",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "국가평생교육진흥원 종합감사 결과(공개).pdf",
+          "ext": "pdf",
+          "sizeLabel": "1.2 MB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=ccc9d59de111a59adf411bc5f36dfb39"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    },
+    {
+      "boardSeq": "102576",
+      "no": 950,
+      "title": "학교법인 원광학원 및 원광대학교 재무감사 결과 공개",
+      "department": "사학감사담당관",
+      "departmentPhone": null,
+      "date": "2025-02-13",
+      "views": 4005,
+      "detailUrl": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=345&boardSeq=102576&lev=0&searchType=null&statusYN=W&page=1&s=moe&m=041202&opType=N",
+      "auditType": "재무감사",
+      "auditTypeRaw": "재무감사",
+      "institutionType": "private_univ",
+      "institutionTypeLabel": "사립대학",
+      "institutionName": "원광대학교",
+      "foundationName": "학교법인 원광학원",
+      "institutionKind": "대학",
+      "classification": {
+        "ruleId": "RESULT",
+        "kind": "audit_result",
+        "kindLabel": "감사 결과",
+        "matched": "감사 결과"
+      },
+      "attachments": [
+        {
+          "name": "학교법인 원광학원 및 원광대학교 재무감사 결과 보고서(배포판).hwp",
+          "ext": "hwp",
+          "sizeLabel": "74.0 KB",
+          "previewUrl": "https://www.moe.go.kr/boardCnts/filePreView.do?seq=332a2cf41c4365c8a2c7d70fd1b37fa0"
+        }
+      ],
+      "detailStatus": "ok",
+      "detailFetchedAt": "2027-01-01T11:40:41+09:00",
+      "isNewSinceBaseline": true,
+      "firstSeenAt": "2027-01-01T11:40:41+09:00",
+      "lastSeenAt": "2027-01-01T11:40:41+09:00",
+      "seenInLastScan": true
+    }
+  ],
+  "recentExcludedSample": [
+    {
+      "boardSeq": "107798",
+      "title": "학교법인 서울과학종합대학교 및 서울과학종합대학원대학교 종합감사 계획",
+      "date": "2026-11-23",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "107543",
+      "title": "학교법인 세기학원 및 대구예술대학교 종합감사 계획",
+      "date": "2026-11-02",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "107540",
+      "title": "충남대학교 종합감사 계획",
+      "date": "2026-11-02",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "107421",
+      "title": "2026년도 국정감사 계획서",
+      "date": "2026-10-13",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "107399",
+      "title": "학교법인 국제대학교 및 국제대학교 종합감사 계획",
+      "date": "2026-10-12",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "107140",
+      "title": "2026년 상반기 교육부 부패공직자 현황 공개",
+      "date": "2026-09-04",
+      "kind": "corrupt_official",
+      "kindLabel": "부패공직자 현황",
+      "ruleId": "CORRUPT",
+      "ruleMatched": "부패공직자"
+    },
+    {
+      "boardSeq": "107139",
+      "title": "2025년 하반기 교육부 부패공직자 현황 공개",
+      "date": "2026-09-04",
+      "kind": "corrupt_official",
+      "kindLabel": "부패공직자 현황",
+      "ruleId": "CORRUPT",
+      "ruleMatched": "부패공직자"
+    },
+    {
+      "boardSeq": "107062",
+      "title": "한국교육환경보호원 종합감사 계획",
+      "date": "2026-08-27",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "106996",
+      "title": "학교법인 아신학원 및 나주대학교 종합감사 계획",
+      "date": "2026-08-24",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "106889",
+      "title": "학교법인 화신학원 및 부산경상대학교 종합감사 계획",
+      "date": "2026-08-10",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "106649",
+      "title": "학교법인 계원학원 및 계원예술대학교 종합감사 계획",
+      "date": "2026-07-06",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    },
+    {
+      "boardSeq": "106354",
+      "title": "학교법인 일청학원 및 경일대학교 재무감사 계획",
+      "date": "2026-06-02",
+      "kind": "audit_plan",
+      "kindLabel": "감사 계획",
+      "ruleId": "PLAN",
+      "ruleMatched": "계획"
+    }
+  ]
+}
