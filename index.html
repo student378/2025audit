@@ -2050,6 +2050,46 @@ html[data-theme="modern"] body.mobile-view .mob-nav-item .nav-icon{font-size:18p
 html[data-theme="modern"] body.mobile-view .mob-nav-item.active{color:var(--m2-navy);font-weight:800;background:#eef4ff;}
 html[data-theme="modern"] body.mobile-view .copyright-footer{padding:12px 14px calc(88px + env(safe-area-inset-bottom));}
 
+/* ═══════════════════════════════════════════════════════════════════
+   ⚖️ 법령 직링크 칩 · 현행 법령 검색 모드 (2027-01-01) — 3테마 공통 토큰 사용
+   ═══════════════════════════════════════════════════════════════════ */
+.law-cite{line-height:1.55;}
+.law-cite-orig{color:var(--text2);}
+.law-links-head{font-size:9.5px;color:var(--text2);margin:3px 0 2px;letter-spacing:.1px;}
+.law-chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 1px;}
+.law-chip{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:600;line-height:1.35;padding:3px 8px;border-radius:999px;border:1px solid var(--border2);background:var(--bg3);color:var(--txt-link);text-decoration:none;max-width:100%;word-break:keep-all;}
+.law-chip:hover{border-color:var(--accent);filter:brightness(1.04);}
+.law-chip:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+.law-chip-arr{font-size:9px;opacity:.9;}
+.law-chip-plain{color:var(--text2);background:transparent;border-style:dashed;font-weight:500;cursor:default;}
+.law-chip-plain:hover{border-color:var(--border2);filter:none;}
+.law-tiers{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 1px;}
+.law-tier-link{font-size:9.5px;color:var(--text2);text-decoration:none;border-bottom:1px dotted var(--border2);padding:1px 1px;}
+.law-tier-link:hover{color:var(--txt-link);border-bottom-color:var(--accent);}
+.law-tier-link:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+/* 빠른질문 영역의 ⚖️ 현행 법령 검색 토글 */
+.law-mode-pill{cursor:pointer;}
+.law-mode-pill.active{background:var(--ts-active-bg) !important;color:var(--ts-active-fg) !important;border-color:var(--ts-active-bg) !important;box-shadow:var(--ts-active-shadow);}
+/* 현행 법령 검색 카드 (챗봇 버블 안) */
+.law-card{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:8px 10px;margin:5px 0;}
+.law-card-name{font-size:11.5px;font-weight:800;color:var(--text);margin-bottom:5px;line-height:1.45;word-break:keep-all;}
+.law-card-links{display:flex;flex-wrap:wrap;gap:4px;}
+.law-btn{display:inline-flex;align-items:center;font-size:10px;font-weight:700;line-height:1.35;padding:4px 9px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);color:var(--txt-link);text-decoration:none;}
+.law-btn:hover{border-color:var(--accent);}
+.law-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+.law-btn-primary{background:var(--ts-active-bg);color:var(--ts-active-fg);border-color:var(--ts-active-bg);}
+.law-btn-primary:hover{filter:brightness(1.05);}
+.law-card-note{font-size:9.5px;color:var(--text2);margin-top:5px;line-height:1.5;}
+.law-preset-title{font-size:9.5px;color:var(--text2);font-weight:700;margin:6px 0 3px;}
+.law-presets{display:flex;flex-wrap:wrap;gap:4px;}
+.law-preset{font-family:inherit;cursor:pointer;font-size:9.5px;font-weight:600;line-height:1.3;padding:3px 8px;border-radius:999px;border:1px dashed var(--border2);background:transparent;color:var(--text2);}
+.law-preset:hover{border-color:var(--accent);color:var(--txt-link);}
+.law-preset:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+.law-mode-off{font-size:11px;color:var(--text2);}
+/* 사례목록 표·기관 상세의 작은 칩 */
+.law-mini .law-chip{font-size:9px;padding:2px 6px;}
+.law-mini .law-tier-link{font-size:9px;}
+.law-mini .law-links-head{font-size:9px;}
 </style>
 </head>
 <body>
@@ -2370,6 +2410,9 @@ html[data-theme="modern"] body.mobile-view .copyright-footer{padding:12px 14px c
         <button class="quick-btn" onclick="chatQuick(this)"><span class="q-icon">✅</span>법인카드 관련 준비서류</button>
         <button class="quick-btn" onclick="chatQuick(this)"><span class="q-icon">✅</span>채용 관련 필수 서류 목록</button>
         <button class="quick-btn" onclick="chatQuick(this)"><span class="q-icon">✅</span>고위험 자가점검 항목</button>
+
+        <div class="quick-section-label">⚖️ 현행 법령</div>
+        <button class="quick-btn law-mode-pill" onclick="toggleLawSearchMode('chat')" aria-pressed="false" title="현행 법령 원문·3단비교·신구법비교를 국가법령정보센터에서 바로 열기"><span class="q-icon">⚖️</span>현행 법령 검색</button>
       </div>
     </div>
 
@@ -2377,6 +2420,7 @@ html[data-theme="modern"] body.mobile-view .copyright-footer{padding:12px 14px c
     <div class="chat-main">
       <!-- 모바일 전용 빠른질문 칩 (사이드바 대신) -->
       <div class="chat-quick-chips" style="display:none">
+        <button class="chat-quick-chip law-mode-pill" onclick="toggleLawSearchMode('chat')" aria-pressed="false">⚖️ 현행 법령 검색</button>
         <button class="chat-quick-chip" onclick="chatQuick(this)">📊 전체현황</button>
         <button class="chat-quick-chip" onclick="chatQuick(this)">💳 예산·회계</button>
         <button class="chat-quick-chip" onclick="chatQuick(this)">👥 채용·인사</button>
@@ -2740,12 +2784,283 @@ function escHtml(s){
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// ════════════════════════════════════════════════════════════════════
+//  ⚖️ 법령 직링크 (국가법령정보센터 한글주소) — 2027-01-01 추가
+//   · parseLawCitations(raw): 감사 당시 인용 근거 문자열 → 칩 목록
+//   · LAW_CANON: law.go.kr 한글주소로 실측 확인(HTTP 200 · 법령 본문)된 법령명만 링크
+//   · 대학 규정·지침·고시처럼 한글주소에 없는 인용은 링크 없는 칩으로 표시(깨진 링크 방지)
+//   · 표기 구분: 「감사 당시 인용 근거(원문)」 ≠ 「현행 법령 원문 보기 ↗ (국가법령정보센터)」
+// ════════════════════════════════════════════════════════════════════
+var LAW_LINK_BASE = 'https://www.law.go.kr/법령/';
+var LAW_SEARCH_BASE = 'https://www.law.go.kr/lsSc.do?query=';
+var LAW_TIER_PATH = '삼단비교/';
+var LAW_COMPARE_PATH = '신구법비교/';
+var LAW_CANON = {"양성평등기본법시행령":"양성평등기본법 시행령","성폭력방지및피해자보호등에관한법률시행령":"성폭력방지 및 피해자보호 등에 관한 법률 시행령","국가공무원법":"국가공무원법","국가공무원복무규정":"국가공무원 복무규정","공무원행동강령":"공무원 행동강령","교육공무원징계령":"교육공무원 징계령","공무원수당등에관한규정":"공무원수당 등에 관한 규정","국가연구개발혁신법시행령":"국가연구개발혁신법 시행령","산학협력법시행령":"산업교육진흥 및 산학연협력촉진에 관한 법률 시행령","산업교육진흥및산학연협력촉진에관한법률시행령":"산업교육진흥 및 산학연협력촉진에 관한 법률 시행령","공무원여비규정":"공무원 여비 규정","전기안전관리법":"전기안전관리법","사립학교법":"사립학교법","사학기관재무·회계규칙":"사학기관 재무·회계 규칙","사학기관재무·회계규칙에대한특례규칙":"사학기관 재무·회계 규칙에 대한 특례규칙","교육공무원법":"교육공무원법","교육공무원임용령":"교육공무원임용령","고등교육법시행령":"고등교육법 시행령","고용정책기본법":"고용정책 기본법","고등교육법":"고등교육법","발명진흥법":"발명진흥법","평생교육법":"평생교육법","평생교육법시행령":"평생교육법 시행령","건설산업기본법":"건설산업기본법","국가계약법시행령":"국가를 당사자로 하는 계약에 관한 법률 시행령","국가를당사자로하는계약에관한법률시행령":"국가를 당사자로 하는 계약에 관한 법률 시행령","산업안전보건법":"산업안전보건법","의료기관회계기준규칙":"의료기관 회계기준 규칙","교육관련기관의정보공개에관한특례법":"교육관련기관의 정보공개에 관한 특례법","대학등록금에관한규칙":"대학 등록금에 관한 규칙","교육공무원징계양정등에관한규칙":"교육공무원 징계양정 등에 관한 규칙","사립학교교직원연금법":"사립학교교직원 연금법","사립학교법시행령":"사립학교법 시행령","민사소송법":"민사소송법","국가를당사자로하는계약에관한법률":"국가를 당사자로 하는 계약에 관한 법률","산업교육진흥및산학연협력촉진에관한법률":"산업교육진흥 및 산학연협력촉진에 관한 법률","공유재산및물품관리법":"공유재산 및 물품 관리법","지방세특례제한법":"지방세특례제한법","학술진흥법":"학술진흥법","학점인정등에관한법률":"학점인정 등에 관한 법률","평가인정학습과정운영에관한규정":"평가인정 학습과정 운영에 관한 규정","부가가치세법":"부가가치세법","건설기술진흥법":"건설기술 진흥법","민법":"민법","노동조합및노동관계조정법":"노동조합 및 노동관계조정법","공공기록물관리에관한법률":"공공기록물 관리에 관한 법률","표시·광고의공정화에관한법률":"표시·광고의 공정화에 관한 법률","장애인차별금지법":"장애인차별금지 및 권리구제 등에 관한 법률","장애인차별금지및권리구제등에관한법률":"장애인차별금지 및 권리구제 등에 관한 법률","영재교육진흥법":"영재교육 진흥법","국가계약법":"국가를 당사자로 하는 계약에 관한 법률","국립학교설치령":"국립학교 설치령","국립대학의회계설치및재정운영에관한법률":"국립대학의 회계 설치 및 재정 운영에 관한 법률","근로기준법":"근로기준법","국고금관리법":"국고금 관리법","건축법":"건축법","연구실안전환경조성에관한법률":"연구실 안전환경 조성에 관한 법률","부정청탁및금품등수수의금지에관한법률":"부정청탁 및 금품등 수수의 금지에 관한 법률","양성평등기본법":"양성평등기본법","사학기관재무회계규칙":"사학기관 재무·회계 규칙","소방시설공사업법":"소방시설공사업법","법인세법":"법인세법","국민연금법":"국민연금법","전기공사업법":"전기공사업법","정보통신공사업법":"정보통신공사업법","마약류관리에관한법률":"마약류 관리에 관한 법률","의료법":"의료법","민원처리에관한법률":"민원 처리에 관한 법률","출입국관리법":"출입국관리법","공공기록물관리에관한법률시행령":"공공기록물 관리에 관한 법률 시행령","아동·청소년의성보호에관한법률":"아동·청소년의 성보호에 관한 법률","동물보호법":"동물보호법","실험동물에관한법률":"실험동물에 관한 법률","공직자의이해충돌방지법":"공직자의 이해충돌 방지법","공무원성과평가등에관한규정":"공무원 성과평가 등에 관한 규정","재난및안전관리기본법":"재난 및 안전관리 기본법","공공기록물법":"공공기록물 관리에 관한 법률","국가연구개발혁신법":"국가연구개발혁신법","출입국관리법시행령":"출입국관리법 시행령","독점규제및공정거래에관한법률":"독점규제 및 공정거래에 관한 법률","대학설립·운영규정":"대학설립·운영 규정","고용상연령차별금지및고령자고용촉진에관한법률":"고용상 연령차별금지 및 고령자고용촉진에 관한 법률","자격기본법":"자격기본법","자격기본법시행령":"자격기본법 시행령","소득세법":"소득세법","학점인정등에관한법률시행령":"학점인정 등에 관한 법률 시행령","건축법시행령":"건축법 시행령","부가가치세법시행령":"부가가치세법 시행령","건설기술진흥법시행규칙":"건설기술 진흥법 시행규칙","국가유공자등예우및지원에관한법률":"국가유공자 등 예우 및 지원에 관한 법률","국립유치원및초·중등학교회계규칙":"국립 유치원 및 초·중등학교 회계규칙","국유재산법시행령":"국유재산법 시행령","물품관리법시행규칙":"물품관리법 시행규칙","물품관리법":"물품관리법","물품관리법시행령":"물품관리법 시행령","건설폐기물의재활용촉진에관한법률":"건설폐기물의 재활용촉진에 관한 법률","종합부동산세법":"종합부동산세법","초·중등교육법":"초·중등교육법","초·중등교육법시행령":"초·중등교육법 시행령","국립대학회계법":"국립대학의 회계 설치 및 재정 운영에 관한 법률","전기안전관리법시행규칙":"전기안전관리법 시행규칙","공공감사에관한법률":"공공감사에 관한 법률","고용보험법":"고용보험법","소방시설설치및관리에관한법률":"소방시설 설치 및 관리에 관한 법률","파견근로자보호등에관한법률":"파견근로자 보호 등에 관한 법률","석면안전관리법":"석면안전관리법","한국장학재단설립등에관한법률":"한국장학재단 설립 등에 관한 법률","국민건강보험법":"국민건강보험법","국민건강보험법시행령":"국민건강보험법 시행령","국가계약법시행규칙":"국가를 당사자로 하는 계약에 관한 법률 시행규칙","국가를당사자로하는계약에관한법률시행규칙":"국가를 당사자로 하는 계약에 관한 법률 시행규칙","회계관계직원등의책임에관한법률":"회계관계직원 등의 책임에 관한 법률","국유재산법":"국유재산법","조달사업에관한법률":"조달사업에 관한 법률","국가재정법":"국가재정법","부정청탁및금품등수수의금지에관한법률시행령":"부정청탁 및 금품등 수수의 금지에 관한 법률 시행령","교육시설등의안전및유지관리등에관한법률":"교육시설 등의 안전 및 유지관리 등에 관한 법률","아동·청소년의성보호에관한법률시행령":"아동·청소년의 성보호에 관한 법률 시행령","지방세법":"지방세법","노인복지법":"노인복지법","건설산업기본법시행령":"건설산업기본법 시행령","전자정부법":"전자정부법","전자정부법시행령":"전자정부법 시행령","성폭력방지및피해자보호등에관한법률":"성폭력방지 및 피해자보호 등에 관한 법률","전파법":"전파법","노인장기요양보험법":"노인장기요양보험법","사이버대학설립·운영규정":"사이버대학 설립·운영 규정","대학설립·운영규정시행규칙":"대학설립·운영 규정 시행규칙","청탁금지법":"부정청탁 및 금품등 수수의 금지에 관한 법률","산학협력법":"산업교육진흥 및 산학연협력촉진에 관한 법률","부동산실권리자명의등기에관한법률":"부동산 실권리자명의 등기에 관한 법률","공공기록물법시행령":"공공기록물 관리에 관한 법률 시행령","과학기술기본법":"과학기술기본법","지방공무원수당등에관한규정":"지방공무원 수당 등에 관한 규정","사학기관재무·회계특례규칙":"사학기관 재무·회계 규칙에 대한 특례규칙","사학기관재무·회계규칙특례규칙":"사학기관 재무·회계 규칙에 대한 특례규칙","산학연협력촉진법":"산업교육진흥 및 산학연협력촉진에 관한 법률","산학연협력촉진에관한법률시행령":"산업교육진흥 및 산학연협력촉진에 관한 법률 시행령","산업교육진흥법시행령":"산업교육진흥 및 산학연협력촉진에 관한 법률 시행령","산업교육진흥및산학연협력촉진법시행령":"산업교육진흥 및 산학연협력촉진에 관한 법률 시행령","연령차별금지법":"고용상 연령차별금지 및 고령자고용촉진에 관한 법률","공공기록물관리법":"공공기록물 관리에 관한 법률","정보공개특례법":"교육관련기관의 정보공개에 관한 특례법","부동산실명제법":"부동산 실권리자명의 등기에 관한 법률","지방공무원수당규정":"지방공무원 수당 등에 관한 규정"};
+
+function lawDotNorm(s){ return String(s == null ? '' : s).replace(/[\u318D\u30FB\u2024\u2027\u00B7]/g, '·'); }
+function lawCompact(s){ return lawDotNorm(s).replace(/\s+/g, ''); }
+function lawNameEnc(name){ return encodeURIComponent(String(name || '').replace(/\s+/g, '')); }
+function lawCanonName(phrase){
+  var p = lawDotNorm(phrase).replace(/\s+/g, ' ').trim();
+  if(!p) return null;
+  p = p.replace(/\s*등$/, '').trim();
+  var k = lawCompact(p);
+  if(Object.prototype.hasOwnProperty.call(LAW_CANON, k)) return LAW_CANON[k];
+  return null;
+}
+function lawArticleUrl(canon, article){
+  return LAW_LINK_BASE + lawNameEnc(canon) + (article ? '/' + encodeURIComponent(article) : '');
+}
+function lawTierUrl(canon){ return LAW_LINK_BASE + LAW_TIER_PATH + lawNameEnc(canon); }
+function lawCompareUrl(canon){ return LAW_LINK_BASE + LAW_COMPARE_PATH + lawNameEnc(canon); }
+function lawSearchUrl(q){ return LAW_SEARCH_BASE + encodeURIComponent(String(q || '').trim()); }
+
+var _LAW_ART_ONE = /제\s*(\d+)\s*조(?:\s*의\s*(\d+))?/;
+var _LAW_ART_RE = /제\s*(\d+)\s*조(?:\s*의\s*(\d+))?/g;
+function _lawNormText(raw){
+  var s = lawDotNorm(raw).replace(/\s+/g, ' ').trim();
+  s = s.replace(/제\s*(\d+)\s*_\s*(\d+)\s*조/g, '제$1조의$2');
+  s = s.replace(/제\s*(\d+)\s*조\s*의\s*(\d+)/g, '제$1조의$2');
+  s = s.replace(/제\s*(\d+)\s*조\s*(\d+)(?!\s*(?:항|호|목|년|월|일|%|건|명|원))/g, '제$1조의$2');
+  return s;
+}
+function _lawExpandParens(s){
+  return s.replace(/\(([^()]*)\)/g, function(m, inner){
+    return _LAW_ART_ONE.test(inner) ? ', ' + inner : '';
+  });
+}
+function _lawSplitTop(s){
+  var out = [], cur = '', d = 0, i, ch;
+  for(i = 0; i < s.length; i++){
+    ch = s.charAt(i);
+    if(ch === '(') d++;
+    else if(ch === ')') d = Math.max(0, d - 1);
+    if((ch === ',' || ch === ';') && d === 0){ out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  var res = [];
+  for(i = 0; i < out.length; i++){ if(out[i].trim()) res.push(out[i].trim()); }
+  return res;
+}
+function _lawCleanPhrase(p){
+  p = String(p == null ? '' : p);
+  p = p.replace(/제\s*\d+\s*(?:항|호|목)(?:\s*의\s*\d+)?/g, ' ');
+  p = p.replace(/\s+/g, ' ').trim();
+  for(var i = 0; i < 4; i++){
+    p = p.replace(/^[\s·,\-~∼]+/, '').replace(/[\s·,\-~∼]+$/, '').trim();
+    p = p.replace(/^(?:및|또는|그리고|내지)(?=\s|$)/, '').trim();
+    p = p.replace(/(?:^|\s)(?:및|또는|그리고|내지)$/, '').trim();
+    p = p.replace(/^(?:와|과)(?=\s)/, '').trim();
+    p = p.replace(/\s(?:와|과)$/, '').trim();
+  }
+  p = p.replace(/^[-~∼\s]+|[-~∼\s]+$/g, '').trim();
+  p = p.replace(/\s*등$/, '').trim();
+  p = p.replace(/^준용\s+/, '').trim();
+  return p;
+}
+function _lawStripChild(name){
+  return String(name || '').replace(/\s*시행령$/, '').replace(/\s*시행규칙$/, '').trim();
+}
+function _lawResolveRel(phrase, ctx){
+  var p = phrase;
+  if(!p) return null;
+  if(p === '특례규칙' || p === '특례 규칙'){
+    return (ctx && ctx.indexOf('사학기관') >= 0) ? '사학기관 재무·회계 규칙에 대한 특례규칙' : null;
+  }
+  if(/^(동법|동 법|같은\s?법|동)?\s*시행령$/.test(p)) return ctx ? _lawStripChild(ctx) + ' 시행령' : null;
+  if(/^(동법|동 법|같은\s?법|동)?\s*시행규칙$/.test(p)) return ctx ? _lawStripChild(ctx) + ' 시행규칙' : null;
+  if(/^(동법|동 법|같은\s?법|동\s?규칙|동규칙|같은\s?규칙|동\s?조|동조)$/.test(p)) return ctx;
+  return p;
+}
+function _lawMakeItem(lawPhrase, article){
+  var canon = lawPhrase ? lawCanonName(lawPhrase) : null;
+  var disp = canon || lawPhrase || '';
+  var label = article ? (disp ? disp + ' ' + article : article) : disp;
+  var url = null;
+  if(canon){
+    url = article ? (LAW_LINK_BASE + lawNameEnc(canon) + '/' + encodeURIComponent(article))
+                  : (LAW_LINK_BASE + lawNameEnc(canon));
+  }
+  return {law: lawPhrase || '', canon: canon, article: article || null, url: url, label: label};
+}
+function parseLawCitations(raw){
+  var src = _lawExpandParens(_lawNormText(raw));
+  var segs = _lawSplitTop(src);
+  var items = [], ctx = null, i, j;
+  for(i = 0; i < segs.length; i++){
+    var seg = segs[i];
+    var arts = [], m;
+    _LAW_ART_RE.lastIndex = 0;
+    while((m = _LAW_ART_RE.exec(seg))){
+      arts.push({idx: m.index, end: _LAW_ART_RE.lastIndex, num: m[1], sub: m[2]});
+    }
+    if(!arts.length){
+      var ph0 = _lawCleanPhrase(seg);
+      if(!ph0) continue;
+      var rn0 = _lawResolveRel(ph0, ctx);
+      if(rn0){ ctx = rn0; items.push(_lawMakeItem(rn0, null)); }
+      else items.push({law: '', canon: null, article: null, url: null, label: ph0});
+      continue;
+    }
+    var pos = 0;
+    for(j = 0; j < arts.length; j++){
+      var a = arts[j];
+      var between = seg.slice(pos, a.idx);
+      pos = a.end;
+      var phrase = _lawCleanPhrase(between);
+      var lawPhrase;
+      if(phrase){
+        var rr = _lawResolveRel(phrase, ctx);
+        lawPhrase = rr || phrase;
+        ctx = lawPhrase;
+      } else {
+        lawPhrase = ctx;
+      }
+      var article = '제' + a.num + '조' + (a.sub ? '의' + a.sub : '');
+      items.push(_lawMakeItem(lawPhrase, article));
+    }
+  }
+  var seen = {}, out = [];
+  for(i = 0; i < items.length; i++){
+    var it = items[i];
+    var key = (it.url || '') + '|' + it.label;
+    if(seen[key]) continue;
+    seen[key] = 1; out.push(it);
+  }
+  return out;
+}
+
+// 사례 카드 안의 법령 칩 (감사 당시 인용 근거와 현행 법령 링크를 명확히 구분)
+function lawCiteChipsHtml(d){
+  var items = d && d._lawCites ? d._lawCites : null;
+  if(!items && d && d._law && d._law.clean){
+    items = parseLawCitations(d._law.clean);
+    d._lawCites = items;
+  }
+  if(!items || !items.length) return '';
+  var chips = [], tiers = [], seenT = {}, anyLink = false, i;
+  for(i = 0; i < items.length; i++){
+    var it = items[i];
+    if(!it || (!it.canon && !it.article)) continue;
+    if(it.canon && it.url){
+      anyLink = true;
+      chips.push('<a class="law-chip" href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer" title="국가법령정보센터 현행 법령 원문 보기">' + escHtml(it.label) + ' <span class="law-chip-arr" aria-hidden="true">↗</span></a>');
+      if(!seenT[it.canon]){
+        seenT[it.canon] = 1;
+        tiers.push('<a class="law-tier-link" href="' + escHtml(lawTierUrl(it.canon)) + '" target="_blank" rel="noopener noreferrer" title="' + escHtml(it.canon) + ' 3단비교(법률·시행령·시행규칙)">3단비교 · ' + escHtml(it.canon) + ' ↗</a>');
+      }
+    } else {
+      var lbl = it.label || ((it.law || '') + (it.article ? ' ' + it.article : ''));
+      if(!lbl) continue;
+      chips.push('<span class="law-chip law-chip-plain" title="국가법령정보센터 법령 한글주소에 없는 기관 규정·지침·고시 등">' + escHtml(lbl) + '</span>');
+    }
+  }
+  if(!chips.length) return '';
+  var html = '';
+  if(anyLink) html += '<div class="law-links-head">현행 법령 원문 보기 ↗ (국가법령정보센터)</div>';
+  html += '<div class="law-chips">' + chips.join('') + '</div>';
+  if(tiers.length) html += '<div class="law-tiers">' + tiers.join('') + '</div>';
+  return html;
+}
+
+// ── ⚖️ 현행 법령 검색 (챗봇 선택 모드) ──────────────────────────────
+var lawSearchMode = false;
+var LAW_PRESETS = ['사립학교법', '사립학교법 시행령', '사학기관 재무·회계 규칙', '사학기관 재무·회계 규칙에 대한 특례규칙', '고등교육법', '근로기준법', '국가를 당사자로 하는 계약에 관한 법률'];
+function lawLookupActive(msg){
+  var s = String(msg == null ? '' : msg).replace(/^\s+/, '');
+  if(/^법령(?:\s|:|：|$)/.test(s)) return true;
+  return lawSearchMode;
+}
+function lawParseQuery(q){
+  var s = String(q == null ? '' : q).replace(/^\s*법령[\s:：]*/, '').trim();
+  var res = {q: s, canon: null, article: null};
+  if(!s || s === '검색') { res.q = ''; return res; }
+  var items = parseLawCitations(s), i;
+  for(i = 0; i < items.length; i++){
+    if(!res.article && items[i].article) res.article = items[i].article;
+    if(!res.canon && items[i].canon) res.canon = items[i].canon;
+  }
+  if(!res.canon){
+    var stripped = s.replace(/제\s*\d+\s*조(?:\s*의\s*\d+)?/g, ' ').replace(/제\s*\d+\s*(?:항|호|목)/g, ' ').replace(/[\s,;·]+/g, ' ').trim();
+    res.canon = lawCanonName(stripped);
+  }
+  return res;
+}
+function lawSearchCardHtml(q, target){
+  var tgt = target === 'popup' ? 'popup' : 'chat';
+  var pq = lawParseQuery(q);
+  var html = '<span class="cb-section">⚖️ 현행 법령 검색</span>';
+  if(pq.q){
+    if(pq.canon){
+      var c = pq.canon, art = pq.article;
+      html += '<div class="law-card">';
+      html += '<div class="law-card-name">📘 ' + escHtml(c) + (art ? ' ' + escHtml(art) : '') + '</div>';
+      html += '<div class="law-card-links">';
+      html += '<a class="law-btn law-btn-primary" href="' + escHtml(lawArticleUrl(c, art)) + '" target="_blank" rel="noopener noreferrer">' + (art ? '현행 본문 ' + escHtml(art) + ' 보기 ↗' : '현행 법령 본문 보기 ↗') + '</a>';
+      if(art) html += '<a class="law-btn" href="' + escHtml(lawArticleUrl(c, null)) + '" target="_blank" rel="noopener noreferrer">법령 전체 보기 ↗</a>';
+      html += '<a class="law-btn" href="' + escHtml(lawTierUrl(c)) + '" target="_blank" rel="noopener noreferrer">3단비교 ↗</a>';
+      html += '<a class="law-btn" href="' + escHtml(lawCompareUrl(c)) + '" target="_blank" rel="noopener noreferrer">신구법비교 ↗</a>';
+      html += '<a class="law-btn" href="' + escHtml(lawSearchUrl(c)) + '" target="_blank" rel="noopener noreferrer">국가법령정보센터 통합검색 ↗</a>';
+      html += '</div></div>';
+    } else {
+      html += '<div class="law-card">';
+      html += '<div class="law-card-name">🔎 «' + escHtml(pq.q) + '» — 국가법령정보센터에서 검색</div>';
+      html += '<div class="law-card-links"><a class="law-btn law-btn-primary" href="' + escHtml(lawSearchUrl(pq.q)) + '" target="_blank" rel="noopener noreferrer">국가법령정보센터 통합검색 ↗</a></div>';
+      html += '<div class="law-card-note">한글주소 직링크로 확인된 법령명이 아니라 통합검색으로 안내합니다. 법령명을 정확히 입력해 보세요. (예: 사립학교법 제29조)</div>';
+      html += '</div>';
+    }
+  } else {
+    html += '<div class="law-card"><div class="law-card-note">법령명 또는 법령명+조문을 입력하세요. 예: <b>사립학교법 제29조</b> · <b>사학기관 재무·회계 규칙 제4조</b></div></div>';
+  }
+  html += '<div class="law-preset-title">주요 감사 관련 법령</div><div class="law-presets">';
+  for(var i = 0; i < LAW_PRESETS.length; i++){
+    var nm = LAW_PRESETS[i];
+    html += '<button type="button" class="law-preset" data-law="' + escHtml(nm) + '" onclick="lawPresetClick(this,\'' + tgt + '\')">' + escHtml(nm) + '</button>';
+  }
+  html += '</div>';
+  html += '<div class="law-card-note">현행 법령 조회 — 감사 당시 인용 문구와 개정 여부가 다를 수 있습니다.</div>';
+  return html;
+}
+function lawPresetClick(btn, target){
+  var nm = (btn && btn.getAttribute) ? btn.getAttribute('data-law') : '';
+  if(!nm) return;
+  if(target === 'popup'){ if(typeof popSend === 'function') popSend('법령 ' + nm); }
+  else { if(typeof chatSend === 'function') chatSend('법령 ' + nm); }
+}
+function updateLawModeUI(){
+  var pills = document.querySelectorAll('.law-mode-pill');
+  for(var i = 0; i < pills.length; i++){
+    pills[i].classList.toggle('active', lawSearchMode);
+    pills[i].setAttribute('aria-pressed', lawSearchMode ? 'true' : 'false');
+  }
+  var ci = document.getElementById('chat-input');
+  if(ci) ci.setAttribute('placeholder', lawSearchMode ? '법령명 또는 법령명+조문 (예: 사립학교법 제29조)' : '기관명, 지적 분야, 키워드로 검색하세요...');
+  var pi = document.getElementById('popup-input');
+  if(pi) pi.setAttribute('placeholder', lawSearchMode ? '법령명 (예: 사립학교법 제29조)' : '기관명 또는 키워드 입력...');
+}
+function toggleLawSearchMode(target){
+  lawSearchMode = !lawSearchMode;
+  updateLawModeUI();
+  var tgt = target === 'popup' ? 'popup' : 'chat';
+  if(lawSearchMode){
+    var card = lawSearchCardHtml('', tgt);
+    if(tgt === 'popup'){ if(typeof popAppendBot === 'function') popAppendBot(card); }
+    else { if(typeof chatAppendBot === 'function') chatAppendBot(card); }
+  } else {
+    var off = '<div class="law-mode-off">⚖️ 현행 법령 검색 모드를 껐습니다. 이제 일반 감사사례를 검색합니다.</div>';
+    if(tgt === 'popup'){ if(typeof popAppendBot === 'function') popAppendBot(off); }
+    else { if(typeof chatAppendBot === 'function') chatAppendBot(off); }
+  }
+}
+
 D.forEach(function(d){
   d._org = canonicalOrg(d.institution);
   d._law = parseLawField(d.law);
   d._cleanLaw = d._law.clean;
   d._auditPeriod = d._law.period;
   d._lawKind = d._law.kind;
+  d._lawCites = (d._law.kind === 'law' && d._law.clean) ? parseLawCitations(d._law.clean) : [];
 });
 
 // ── 표준명 기준 기관 집계 (원문 표기 목록 포함)
@@ -2814,11 +3129,15 @@ function fmtEok(n){
   return p.join('.') + '억원';
 }
 
-// 사례 카드에 붙이는 법령 근거 한 줄 (감사 당시 인용 근거(원문) vs 감사기간을 구분해 표시)
+// 사례 카드에 붙이는 법령 근거 (감사 당시 인용 근거(원문) vs 현행 법령 원문 보기 ↗ 를 구분해 표시)
 function lawCiteHtml(d, cls){
   var L = d._law || {};
   var c = cls || 'cb-case-law';
-  if(L.kind === 'law' && L.clean) return '<div class="' + c + '">📘 감사 당시 인용 근거(원문): ' + escHtml(L.clean) + '</div>';
+  if(L.kind === 'law' && L.clean){
+    return '<div class="' + c + ' law-cite">' +
+      '<div class="law-cite-orig">📘 감사 당시 인용 근거(원문): ' + escHtml(L.clean) + '</div>' +
+      lawCiteChipsHtml(d) + '</div>';
+  }
   if(L.kind === 'period' && L.period) return '<div class="' + c + '" style="color:var(--text3)">🗓 감사기간(law 필드 원문): ' + escHtml(L.period) + '</div>';
   return '';
 }
@@ -3105,7 +3424,7 @@ function renderTable(){
     tbody.innerHTML=rows.map(function(d,i){
       var cc=CAT_COLORS[d.category]||{bg:'var(--tag-fallback-bg)',cl:'var(--tag-fallback-fg)'};
       var orgCell=escHtml(d.institution)+(d._org!==d.institution?'<div style="font-size:10px;color:var(--text3);margin-top:2px;font-weight:400;">표준명: '+escHtml(d._org)+'</div>':'');
-      var lawLine=d._cleanLaw?'<div class="law-mini">📘 '+escHtml(d._cleanLaw)+'</div>':'';
+      var lawLine=d._cleanLaw?lawCiteHtml(d,'law-mini'):'';
       return '<tr>'+
         '<td style="color:var(--text3);font-size:11px">'+(start+i+1)+'</td>'+
         '<td style="font-size:12px;font-weight:600;color:var(--txt-link)">'+orgCell+'</td>'+
@@ -4571,13 +4890,13 @@ function chatSend(text) {
   chatAutoResize(input);
   chatAppendUser(msg);
 
-  if (GEMINI_ENABLED && GEMINI_GAS_URL) {
+  if (GEMINI_ENABLED && GEMINI_GAS_URL && !lawLookupActive(msg)) {
     // ── Gemini API 모드
     geminiRequest(msg, 'chat');
   } else {
-    // ── 로컬 검색 모드 (즉시)
+    // ── 로컬 검색 모드 (즉시) — 법령 검색 모드에서는 현행 법령 카드
     setTimeout(function() {
-      chatAppendBot(chatAnswerHtml(msg));
+      chatAppendBot(chatAnswerHtml(msg, 'chat'));
     }, 80);
   }
 }
@@ -4658,13 +4977,13 @@ function popSend(text) {
   popAutoResize(input);
   popAppendUser(msg);
 
-  if (GEMINI_ENABLED && GEMINI_GAS_URL) {
+  if (GEMINI_ENABLED && GEMINI_GAS_URL && !lawLookupActive(msg)) {
     // ── Gemini API 모드
     geminiRequest(msg, 'popup');
   } else {
-    // ── 로컬 검색 모드 (즉시)
+    // ── 로컬 검색 모드 (즉시) — 법령 검색 모드에서는 현행 법령 카드
     setTimeout(function() {
-      popAppendBot(chatAnswerHtml(msg));
+      popAppendBot(chatAnswerHtml(msg, 'popup'));
     }, 80);
   }
 }
@@ -4918,7 +5237,11 @@ function initMoeIntegration(){
 }
 
 // 챗봇 로컬 응답 + (질문에 교육부·감사결과 의도가 있을 때만) 최신 감사결과 카드
-function chatAnswerHtml(msg){
+// · 법령 검색 모드(⚖️)가 켜져 있거나 '법령 ...' 으로 시작하면 현행 법령 검색 카드를 반환
+function chatAnswerHtml(msg, target){
+  if (typeof lawLookupActive === 'function' && lawLookupActive(msg)) {
+    return lawSearchCardHtml(msg, target || 'chat');
+  }
   var html = renderResponse(generateResponse(msg));
   try {
     if (typeof moeAuditNoticeCardHtml === 'function') {
@@ -5094,6 +5417,7 @@ initMoeIntegration();
   </div>
   <div class="popup-messages" id="popup-messages"></div>
   <div class="popup-chips" id="popup-chips">
+    <button class="pop-chip law-mode-pill" onclick="toggleLawSearchMode('popup')" aria-pressed="false">⚖️ 현행 법령 검색</button>
     <button class="pop-chip" onclick="popQuick(this)">📊 전체 현황</button>
     <button class="pop-chip" onclick="popQuick(this)">💳 예산·회계</button>
     <button class="pop-chip" onclick="popQuick(this)">👥 채용·인사</button>
