@@ -2254,6 +2254,14 @@ html[data-theme] body > .main{order:2;flex:1 0 auto;width:100%;}
 html[data-theme] body > #page-chat{order:3;}
 html[data-theme] body > .copyright-footer{order:9;}
 
+/* ⑥ v16: AI챗봇 탭 활성 시 상단 KPI(.main) 숨김 — 챗봇이 헤더 바로 아래에 붙는다 */
+html[data-theme] body.chat-open > .main,
+html[data-theme] body:has(> #page-chat.active) > .main{display:none !important;}
+html[data-theme] body.chat-open > #page-chat.active,
+html[data-theme] body:has(> #page-chat.active) > #page-chat.active{margin-top:0;}
+html[data-theme] body.mobile-view.chat-open > .copyright-footer,
+html[data-theme] body.mobile-view:has(> #page-chat.active) > .copyright-footer{display:none;}
+
 /* ② 모바일 헤더 — flex 흐름 배치(겹침 0) */
 html[data-theme] body.mobile-view .hdr{padding:0 10px;padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right));}
 html[data-theme] body.mobile-view .hdr-inner{position:relative;height:52px;flex-wrap:nowrap;gap:6px;align-items:center;}
@@ -5242,6 +5250,7 @@ function renderDeptCases(){
 function showPage(name,btn){
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   el('page-'+name).classList.add('active');
+  document.body.classList.toggle('chat-open', name === 'chat');
   // 데스크탑 탭
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
   if(!btn){

@@ -7,7 +7,8 @@
 // v13 (2027-01-01): 감사기간 배지(AUDIT_PERIODS 내장) + 「최신결과」 탭 기본 '마지막 업데이트 대학' + 공지별 감사기간 — index.html·moe_notices_snippet.js 갱신
 // v14 (2027-01-01): 화면 버전 ④ '💎 개선판(pro)' 추가(총 4버전) + 공통 버그 수리(챗봇 order·MOE 배지 넘침·onPdfLoad·360px 헤더/탭바) — index.html·moe_notices_snippet.js 갱신
 // v15 (2027-01-01): 챗봇 환영 카드 미니 요약 3박스 '9,755억' 한 줄 표시(360/390px, 4테마 공통) — index.html 갱신
-const CACHE_NAME = 'audit-v15';
+// v16 (2027-01-01): AI챗봇 탭 활성 시 상단 KPI·빈 여백(.main) 숨김 — 챗봇이 헤더 바로 아래 밀착(4테마 공통) — index.html 갱신
+const CACHE_NAME = 'audit-v16';
 
 // 오프라인 폴백 및 아이콘 등 자주 안 바뀌는 자산만 캐시 우선으로 미리 저장
 // ※ moe-audit-notices.json · laws.json 은 여기(CORE)에 넣지 않는다 — 아래 network-first 분기에서만 다룬다.
