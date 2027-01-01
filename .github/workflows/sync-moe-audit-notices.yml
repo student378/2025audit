@@ -1,9 +1,6 @@
 name: Sync MOE audit notices (2025audit)
 
 on:
-  schedule:
-    - cron: '30 0 * * *'   # 09:30 KST
-    - cron: '30 7 * * *'   # 16:30 KST
   workflow_dispatch:
     inputs:
       pages:
