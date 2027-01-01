@@ -663,9 +663,9 @@ body.mobile-view .main{ padding-bottom: 72px; }
 }
 .chat-bubble .cb-stat{
   background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 6px; padding: 5px 10px; flex: 1; min-width: 70px;
+  border-radius: 6px; padding: 5px 10px; flex: 1 1 auto; min-width: 70px;
 }
-.chat-bubble .cb-stat-val{ font-size: 16px; font-weight: 900; color: var(--accent); }
+.chat-bubble .cb-stat-val{ font-size: 16px; font-weight: 900; color: var(--accent); white-space: nowrap; line-height: 1.2; }
 .chat-bubble .cb-stat-label{ font-size: 9px; color: var(--text3); }
 
 /* 타이핑 인디케이터 */
@@ -969,6 +969,10 @@ body.mobile-view .main{ padding-bottom: 72px; }
 @media(max-width:480px){
   .chat-popup{ width: calc(100vw - 20px); right: 10px; bottom: 88px; }
   .chat-float-btn{ bottom: 18px; right: 18px; }
+  /* 챗봇 환영 카드 미니 요약 3박스: 좁은 화면에서도 금액이 한 줄로 들어가게 */
+  .chat-bubble .cb-stat-row{ gap: 5px; }
+  .chat-bubble .cb-stat{ padding: 4px 6px; min-width: 0; }
+  .chat-bubble .cb-stat-val{ font-size: 14px; }
 }
 /* ── 모바일 뷰 챗봇 전용 스타일 ── */
 body.mobile-view .chat-float-btn{ display: none !important; }
