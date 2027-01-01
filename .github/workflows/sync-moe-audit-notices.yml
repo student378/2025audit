@@ -1,0 +1,62 @@
+name: Sync MOE audit notices (2025audit)
+
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 09:30 KST
+    - cron: '30 7 * * *'   # 16:30 KST
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: '스캔할 목록 페이지 수 (한 페이지 = 10건, 기본 2)'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-moe-audit-notices
+  cancel-in-progress: false
+
+env:
+  MOE_SCRIPT: scripts/fetch_moe_audit_notices.py
+  MOE_FILTER: scripts/moe_filter.json
+  MOE_OUTPUT: moe-audit-notices.json
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch & filter MOE audit notices
+        env:
+          PAGES_INPUT: ${{ github.event.inputs.pages }}
+        run: |
+          set -euo pipefail
+          PAGES="${PAGES_INPUT:-2}"
+          python3 "$MOE_SCRIPT" \
+            --config "$MOE_FILTER" \
+            --output "$MOE_OUTPUT" \
+            --pages "$PAGES" \
+            --daily-touch
+
+      - name: Commit moe-audit-notices.json only when changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- "$MOE_OUTPUT")" ]; then
+            echo "moe-audit-notices.json 변경 없음 — 커밋하지 않음"
+            exit 0
+          fi
+          git add -- "$MOE_OUTPUT"
+          git commit -m "chore(audit): 교육부 감사결과 동기화 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+          git push
