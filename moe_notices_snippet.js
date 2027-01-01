@@ -21,6 +21,9 @@ var MOE_LASTGOOD_KEY = 'moe-audit-notices:last-good:v1';
 var MOE_FRESH_OK_DAYS_DEFAULT = 7;
 var MOE_FRESH_WARN_DAYS_DEFAULT = 14;
 var MOE_CARD_MAX = 3;
+// 2027-01-01: 「최신결과」 탭은 '마지막 업데이트 대학'만 기본 표시한다.
+//   마지막 업데이트 묶음 = 가장 최근 발표일로부터 이 일수 안에 올라온 결과(기본 7일)
+var MOE_RECENT_WINDOW_DAYS = 7;
 
 var MOE_PALETTE = {
   bg: '#0a0e1a', bg2: '#0f1525', bg3: '#151d35', card: '#111827', card2: '#1a2236',
@@ -114,17 +117,63 @@ function moeSortNotices(list) {
     return (Number(b.boardSeq) || 0) - (Number(a.boardSeq) || 0);
   });
 }
+// ── '마지막 업데이트' 범위 (scope) ────────────────────────────────────
+//   all     : 전체
+//   latest  : 마지막 업데이트 묶음 — 최신 발표일 기준 최근 MOE_RECENT_WINDOW_DAYS일 이내 등록분 (기본)
+//   lastday : 최근 발표일 당일 등록분만
+function moeLatestDate(data) {
+  var list = moeNoticesList(data), max = '';
+  for (var i = 0; i < list.length; i++) {
+    var d = String((list[i] && list[i].date) || '');
+    if (d > max) max = d;
+  }
+  return max;
+}
+function moeDateMinusDays(iso, days) {
+  var t = Date.parse(String(iso || '') + 'T00:00:00Z');
+  if (!isFinite(t)) return '';
+  return new Date(t - days * 86400000).toISOString().slice(0, 10);
+}
+function moeScopeOf(n, latest) {
+  var d = String((n && n.date) || '');
+  if (!latest) return 'all';
+  if (d === latest) return 'lastday';
+  if (d >= moeDateMinusDays(latest, MOE_RECENT_WINDOW_DAYS)) return 'latest';
+  return 'old';
+}
+function moeScopeCounts(data) {
+  var latest = moeLatestDate(data);
+  var c = { latest: 0, lastday: 0, all: 0, latestDate: latest, windowFrom: moeDateMinusDays(latest, MOE_RECENT_WINDOW_DAYS) };
+  var list = moeNoticesList(data);
+  for (var i = 0; i < list.length; i++) {
+    var s = moeScopeOf(list[i], latest);
+    c.all++;
+    if (s === 'lastday') c.lastday++;
+    if (s === 'latest' || s === 'lastday') c.latest++;
+  }
+  return c;
+}
+function moeInScope(n, scope, latest) {
+  scope = scope || 'all';
+  if (scope === 'all') return true;
+  var s = moeScopeOf(n, latest);
+  if (scope === 'lastday') return s === 'lastday';
+  return s === 'latest' || s === 'lastday';
+}
 function moeNoticesFilter(data, state) {
   state = state || {};
   var inst = state.inst || 'all';
   var at = state.auditType || 'all';
   var newOnly = !!state.newOnly;
+  var scope = state.scope || 'all';   // 필터 기본값은 '전체' — 화면 기본 선택은 패널이 'latest' 로 넘긴다
+  var latest = (scope === 'all') ? '' : moeLatestDate(data);
   var q = String(state.q || '').trim().toLowerCase();
   var out = [];
   var list = moeNoticesList(data);
   for (var i = 0; i < list.length; i++) {
     var n = list[i];
     if (!n) continue;
+    if (!moeInScope(n, scope, latest)) continue;
     if (inst !== 'all' && (n.institutionType || 'other') !== inst) continue;
     if (at !== 'all' && (n.auditType || '기타') !== at) continue;
     if (newOnly && !n.isNewSinceBaseline) continue;
@@ -139,14 +188,25 @@ function moeNoticesFilter(data, state) {
   return moeSortNotices(out);
 }
 
+// 🗓 감사기간 배지 — 교육부 상세 페이지(viewRenew.do) 본문에서 확인한 값만 표시(미확인은 생략)
+function moeNoticePeriodHtml(n, periods) {
+  var pm = periods && periods[n && n.boardSeq];
+  if (!pm || !pm.p) return '';
+  var P = MOE_PALETTE;
+  var title = '감사기간: ' + (pm.raw || pm.p);
+  /* P0-2(v4): 3구간 감사기간(공주교육대학교)이 360px 화면 밖으로 넘치던 문제 — max-width/ellipsis로 컨테이너 안에 가두고 전체 기간은 title(툴팁)로 보존 */
+  return '<span class="moe-period-badge" title="' + moeEsc(title) + '" style="display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:middle;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;line-height:1.5;background:' + P.card2 + ';color:' + P.accent2 + ';border:1px solid ' + P.accent + ';">🗓 감사기간 ' + moeEsc(pm.p) + '</span>';
+}
+
 // ── 행 HTML (원문 링크 + 첨부 파일명·용량·미리보기 · 다운로드 링크 없음) ──
-function moeNoticeRowHtml(n, fr) {
+function moeNoticeRowHtml(n, fr, periods) {
   var P = MOE_PALETTE;
   var st = MOE_INST_STYLE[n.institutionType] || MOE_INST_STYLE.other;
   var badges = [moeBadgeHtml(n.institutionTypeLabel || st.label, st)];
   if (n.auditType) badges.push(moeBadgeHtml(n.auditType, MOE_TYPE_STYLE));
   if (n.isNewSinceBaseline) badges.push(moeBadgeHtml('2025~2026 신규', MOE_NEW_STYLE));
-
+  var periodBadge = moeNoticePeriodHtml(n, periods);
+  if (periodBadge) badges.push(periodBadge);
   var meta = [];
   if (n.institutionName) meta.push(n.institutionName);
   if (n.foundationName) meta.push(n.foundationName);
@@ -183,7 +243,7 @@ function moeNoticeRowHtml(n, fr) {
   '</div>';
 }
 
-function moeNoticesListHtml(data, state, nowMs) {
+function moeNoticesListHtml(data, state, nowMs, periods) {
   var P = MOE_PALETTE;
   var fr = moeNoticesFreshness(data, nowMs);
   var rows = moeNoticesFilter(data, state);
@@ -194,7 +254,7 @@ function moeNoticesListHtml(data, state, nowMs) {
     return '<div style="padding:18px 4px;text-align:center;font-size:12px;color:' + P.text3 + ';">' + empty + '</div>';
   }
   var html = '';
-  for (var i = 0; i < rows.length; i++) html += moeNoticeRowHtml(rows[i], fr);
+  for (var i = 0; i < rows.length; i++) html += moeNoticeRowHtml(rows[i], fr, periods);
   return html;
 }
 
@@ -212,8 +272,12 @@ function moeChipHtml(label, attrName, attrValue, active, count) {
 function moeNoticesPanelHtml(data, state, nowMs, meta) {
   meta = meta || {};
   state = state || {};
+  // 2027-01-01: 기본 화면은 '마지막 업데이트 대학'만 (scope 미지정 시 latest)
+  if (!state.scope) state = { inst: state.inst, auditType: state.auditType, newOnly: state.newOnly, q: state.q, scope: 'latest' };
+  var periods = meta.noticePeriods || null;
   var P = MOE_PALETTE;
-  var wrap = 'background:' + P.card + ';border:1px solid ' + P.border + ';border-radius:14px;padding:16px 16px 14px;color:' + P.text + ';font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;line-height:1.55;';
+  /* P3-1(v4): 인라인 style 속성 안의 큰따옴표가 속성을 깨뜨려 font-family가 탈락하던 문제 → 작은따옴표 */
+  var wrap = 'background:' + P.card + ';border:1px solid ' + P.border + ';border-radius:14px;padding:16px 16px 14px;color:' + P.text + ";font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;line-height:1.55;";
   var head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
     '<strong style="font-size:14px;letter-spacing:-.2px;">📰 교육부 감사결과</strong>' +
     '<a href="' + MOE_SOURCE_BOARD_URL + '" target="_blank" rel="noopener" style="font-size:11px;font-weight:700;color:' + P.accent2 + ';text-decoration:none;">교육부 원문 게시판 ↗</a>' +
@@ -235,6 +299,7 @@ function moeNoticesPanelHtml(data, state, nowMs, meta) {
 
   var fr = moeNoticesFreshness(data, nowMs);
   var counts = moeNoticesCounts(data);
+  var sc = moeScopeCounts(data);
   var types = Object.keys(counts.byAuditType).sort(function (a, b) { return counts.byAuditType[b] - counts.byAuditType[a]; });
 
   var sub = '<div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11px;color:' + P.text3 + ';">' +
@@ -248,6 +313,15 @@ function moeNoticesPanelHtml(data, state, nowMs, meta) {
   var noteBox = fr.note
     ? '<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(234,179,8,.10);border:1px solid rgba(234,179,8,.35);color:var(--txt-warn);font-size:11.5px;font-weight:600;line-height:1.55;">⚠️ ' + moeEsc(fr.note) + '</div>'
     : '';
+
+  // ── 마지막 업데이트 범위 칩 (기본 = 마지막 업데이트 묶음) ──
+  var scopeChips = moeChipHtml('🆕 마지막 업데이트', 'data-moe-scope', 'latest', (state.scope || 'latest') === 'latest', sc.latest) +
+    moeChipHtml('📅 최근 발표일', 'data-moe-scope', 'lastday', state.scope === 'lastday', sc.lastday) +
+    moeChipHtml('2025~2026 전체', 'data-moe-scope', 'all', state.scope === 'all', sc.all);
+  var scopeNote = '<div style="margin-top:7px;font-size:11px;color:' + P.text3 + ';line-height:1.6;">🆕 <strong style="color:' + P.accent2 + ';">마지막 업데이트</strong> = 가장 최근 발표일 ' +
+    moeEsc(sc.latestDate || '—') + ' 기준 최근 ' + MOE_RECENT_WINDOW_DAYS + '일(' + moeEsc(sc.windowFrom || '—') + '~' + moeEsc(sc.latestDate || '—') + ') 안에 올라온 결과만 보여 줘요. ' +
+    '<span style="color:' + P.text2 + ';">지금 <strong style="color:' + P.text + ';">' + sc.latest + '건</strong> · 전체 ' + sc.all + '건</span>' +
+    (state.scope === 'latest' ? '' : '') + '</div>';
 
   var instChips = moeChipHtml('전체', 'data-moe-inst', 'all', (state.inst || 'all') === 'all', counts.all) +
     moeChipHtml('🟠 사립대학', 'data-moe-inst', 'private_univ', state.inst === 'private_univ', counts.private_univ) +
@@ -264,18 +338,20 @@ function moeNoticesPanelHtml(data, state, nowMs, meta) {
     : 'background:' + P.card2 + ';color:' + P.text2 + ';border:1px solid ' + P.border + ';';
   var newBtn = '<button type="button" data-moe-newonly="1" style="cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;' + newBtnStyle + '">✨ 2025~2026 신규' + (counts.newSinceBaseline ? ' ' + counts.newSinceBaseline : '') + '</button>';
 
-  var search = '<input type="search" data-moe-q="1" value="' + moeEsc(state.q || '') + '" placeholder="기관명 · 제목 검색" ' +
+  var search = '<input type="search" class="moe-search-input" data-moe-q="1" value="' + moeEsc(state.q || '') + '" placeholder="기관명 · 제목 검색" ' +
     'style="flex:1;min-width:130px;background:' + P.bg2 + ';border:1px solid ' + P.border + ';border-radius:8px;color:' + P.text + ';font-family:inherit;font-size:12px;padding:6px 10px;outline:none;">';
 
-  var filters = '<div style="margin-top:11px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + instChips + '</div>' +
+  var filters = '<div style="margin-top:11px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + scopeChips + '</div>' + scopeNote +
+    '<div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + instChips + '</div>' +
     '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + newBtn + typeChips + '</div>' +
     '<div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + search +
       '<span style="font-size:11px;color:' + P.text3 + ';">표시 <strong data-moe-count style="color:' + P.text + ';">' + moeNoticesFilter(data, state).length + '</strong>건</span></div>';
 
-  var listHost = '<div data-moe-list style="margin-top:8px;">' + moeNoticesListHtml(data, state, nowMs) + '</div>';
+  var listHost = '<div data-moe-list style="margin-top:8px;">' + moeNoticesListHtml(data, state, nowMs, periods) + '</div>';
 
   var foot = '<div style="margin-top:8px;padding-top:9px;border-top:1px dashed ' + P.border + ';font-size:11px;color:' + P.text3 + ';line-height:1.65;">' +
     '출처: 교육부 「관할기관 감사정보」(boardID=345) · 자동 수집 시각은 위 배지 참고<br>' +
+    '🗓 감사기간은 각 결과의 <strong>교육부 원문 상세 페이지 본문</strong>에서 확인한 값이에요(본문에 없는 건 표시하지 않아요).<br>' +
     '첨부 파일은 자동으로 내려받지 않아요. 파일명·용량만 보여 드리며, 실제 파일은 <strong>원문(제목 링크)</strong>에서 직접 받으세요.' +
     '</div>';
 
@@ -285,7 +361,7 @@ function moeNoticesPanelHtml(data, state, nowMs, meta) {
 // ── 채팅 응답에 붙이는 짧은 카드 (질문에 교육부/감사결과 의도가 있을 때만) ──
 var MOE_ASK_RE = /(교육부\s*감사|관할기관|감사\s*결과|감사결과|새\s*감사|최신\s*감사|교육부.*감사|감사.*교육부)/;
 
-function moeAuditNoticeCardHtml(q, data, nowMs) {
+function moeAuditNoticeCardHtml(q, data, nowMs, periods) {
   if (!MOE_ASK_RE.test(String(q || ''))) return '';
   var P = MOE_PALETTE;
   if (!data) {
@@ -297,8 +373,8 @@ function moeAuditNoticeCardHtml(q, data, nowMs) {
   var counts = moeNoticesCounts(data);
   var top = moeSortNotices(moeNoticesList(data)).slice(0, MOE_CARD_MAX);
   var rows = '';
-  for (var i = 0; i < top.length; i++) rows += moeNoticeRowHtml(top[i], fr);
-  return '<div style="background:' + P.card + ';border:1px solid ' + P.border + ';border-left:4px solid ' + P.accent + ';border-radius:12px;padding:12px 14px;color:' + P.text + ';font-family:"Noto Sans KR",sans-serif;font-size:12.5px;line-height:1.6;">' +
+  for (var i = 0; i < top.length; i++) rows += moeNoticeRowHtml(top[i], fr, periods);
+  return '<div style="background:' + P.card + ';border:1px solid ' + P.border + ';border-left:4px solid ' + P.accent + ';border-radius:12px;padding:12px 14px;color:' + P.text + ';font-family:inherit;font-size:12.5px;line-height:1.6;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
       '<strong>' + moeEsc(fr.title) + '</strong><span style="font-size:11px;font-weight:700;color:' + (fr.level === 'ok' ? 'var(--txt-ok)' : 'var(--txt-warn)') + ';">' + moeEsc(fr.badge) + '</span></div>' +
     '<div style="font-size:11.5px;color:' + P.text2 + ';margin-top:3px;">최근 감사결과 ' + top.length + '건 · 누적 ' + counts.all + '건(사립대학 ' + counts.private_univ + ' · 국·공립 ' + counts.national_public + ') · 2025~2026 신규 ' + counts.newSinceBaseline + '건</div>' +
@@ -346,16 +422,22 @@ function loadMoeAuditNotices(force) {
 // ── 패널 부착(클릭·검색 위임) ────────────────────────────────────────
 function mountMoeNotices(container, opts) {
   opts = opts || {};
-  var state = { inst: 'all', auditType: 'all', newOnly: false, q: '' };
-  var current = { data: opts.data || null, meta: opts.meta || null };
+  var state = { inst: 'all', auditType: 'all', newOnly: false, q: '', scope: 'latest' };
+  var current = { data: opts.data || null, meta: opts.meta || null, periods: opts.noticePeriods || null };
 
+  function metaFor() {
+    var m = {};
+    for (var k in (current.meta || {})) m[k] = current.meta[k];
+    if (current.periods) m.noticePeriods = current.periods;
+    return m;
+  }
   function paint() {
-    container.innerHTML = moeNoticesPanelHtml(current.data, state, opts.nowMs, current.meta);
+    container.innerHTML = moeNoticesPanelHtml(current.data, state, opts.nowMs, metaFor());
   }
   function updateList() {
     if (!current.data) return;
     var host = container.querySelector('[data-moe-list]');
-    if (host) host.innerHTML = moeNoticesListHtml(current.data, state, opts.nowMs);
+    if (host) host.innerHTML = moeNoticesListHtml(current.data, state, opts.nowMs, current.periods);
     var cnt = container.querySelector('[data-moe-count]');
     if (cnt) cnt.textContent = String(moeNoticesFilter(current.data, state).length);
   }
@@ -371,10 +453,11 @@ function mountMoeNotices(container, opts) {
 
   if (typeof container.addEventListener === 'function') {
     container.addEventListener('click', function (ev) {
-      var t = closestAttr(ev.target, ['data-moe-inst', 'data-moe-audit', 'data-moe-newonly']);
+      var t = closestAttr(ev.target, ['data-moe-scope', 'data-moe-inst', 'data-moe-audit', 'data-moe-newonly']);
       if (!t) return;
       var v;
-      if ((v = t.getAttribute('data-moe-inst')) !== null) state.inst = v;
+      if ((v = t.getAttribute('data-moe-scope')) !== null) state.scope = v;
+      else if ((v = t.getAttribute('data-moe-inst')) !== null) state.inst = v;
       else if ((v = t.getAttribute('data-moe-audit')) !== null) state.auditType = v;
       else state.newOnly = !state.newOnly;
       paint();
@@ -410,6 +493,10 @@ if (typeof module !== 'undefined' && module.exports) {
     moeNoticesCounts: moeNoticesCounts,
     moeAuditNoticeCardHtml: moeAuditNoticeCardHtml,
     mountMoeNotices: mountMoeNotices,
-    loadMoeAuditNotices: loadMoeAuditNotices
+    loadMoeAuditNotices: loadMoeAuditNotices,
+    moeLatestDate: moeLatestDate,
+    moeScopeOf: moeScopeOf,
+    moeScopeCounts: moeScopeCounts,
+    moeNoticePeriodHtml: moeNoticePeriodHtml
   };
 }

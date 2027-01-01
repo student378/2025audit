@@ -4,7 +4,9 @@
 // v10 (2027-01-01): 뉴버전(modern) v2 디자인 고도화 — index.html 갱신, 캐시 버전 올려 모바일 PWA 즉시 반영
 // v11 (2027-01-01): 법령 직링크(⚖️ 현행 법령 칩·현행 법령 검색 모드) — index.html 갱신, moe-audit-notices.json network-first 유지
 // v12 (2027-01-01): B안 앱 안 현행 법령 조문 팝업(laws.json 정적 캐시) — index.html 갱신, laws.json network-first 추가
-const CACHE_NAME = 'audit-v12';
+// v13 (2027-01-01): 감사기간 배지(AUDIT_PERIODS 내장) + 「최신결과」 탭 기본 '마지막 업데이트 대학' + 공지별 감사기간 — index.html·moe_notices_snippet.js 갱신
+// v14 (2027-01-01): 화면 버전 ④ '💎 개선판(pro)' 추가(총 4버전) + 공통 버그 수리(챗봇 order·MOE 배지 넘침·onPdfLoad·360px 헤더/탭바) — index.html·moe_notices_snippet.js 갱신
+const CACHE_NAME = 'audit-v14';
 
 // 오프라인 폴백 및 아이콘 등 자주 안 바뀌는 자산만 캐시 우선으로 미리 저장
 // ※ moe-audit-notices.json · laws.json 은 여기(CORE)에 넣지 않는다 — 아래 network-first 분기에서만 다룬다.
